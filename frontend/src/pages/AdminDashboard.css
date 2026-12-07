@@ -1,0 +1,235 @@
+
+.admin-dashboard {
+  min-height: 100vh;
+  display: flex;
+  background: #f7f4ef;
+  font-family: "DM Sans", sans-serif;
+  color: #594334;
+}
+
+/* SIDEBAR */
+.admin-sidebar {
+  width: 245px;
+  min-height: 100vh;
+  background: #594334;
+  padding: 35px 22px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.admin-brand {
+  text-align: center;
+  padding-bottom: 35px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.admin-brand h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  color: #fffaf3;
+  margin: 0;
+}
+
+.admin-brand p {
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #d6c2ae;
+  margin-top: 5px;
+}
+
+.admin-menu {
+  margin-top: 30px;
+}
+
+.admin-menu-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #c4aa94;
+  margin: 25px 0 12px;
+}
+
+.admin-menu a {
+  display: block;
+  text-decoration: none;
+  color: #eee3d8;
+  font-size: 13px;
+  padding: 12px 14px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+  transition: 0.2s;
+}
+
+.admin-menu a:hover,
+.admin-menu a.active {
+  background: #806b58;
+  color: #fff;
+}
+
+/* KONTEN UTAMA */
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  padding: 35px 40px;
+}
+
+.admin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e5ddd3;
+}
+
+.admin-topbar h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  margin: 0 0 7px;
+}
+
+.admin-topbar p {
+  font-size: 13px;
+  color: #918477;
+  margin: 0;
+}
+
+.admin-profile {
+  background: #eee5da;
+  padding: 11px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  color: #594334;
+}
+
+/* WELCOME */
+.admin-welcome {
+  background: #eae0d4;
+  padding: 30px;
+  border-radius: 7px;
+  margin-top: 30px;
+}
+
+.admin-welcome h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  margin: 0 0 10px;
+}
+
+.admin-welcome p {
+  font-size: 13px;
+  color: #796958;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* STATISTIK */
+.admin-statistics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.admin-stat-card {
+  background: #fffdf9;
+  border: 1px solid #eee7df;
+  border-radius: 7px;
+  padding: 23px;
+}
+
+.admin-stat-card p {
+  font-size: 12px;
+  color: #8b7b6c;
+  margin: 0 0 15px;
+}
+
+.admin-stat-card h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  color: #594334;
+  margin: 0;
+}
+
+/* BOOKING TERBARU */
+.admin-recent {
+  background: #fffdf9;
+  border: 1px solid #eee7df;
+  border-radius: 7px;
+  padding: 25px;
+  margin-top: 28px;
+}
+
+.admin-recent h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  margin: 0 0 15px;
+}
+
+.admin-recent p {
+  font-size: 13px;
+  color: #918477;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .admin-statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .admin-dashboard {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .admin-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .admin-menu-label {
+    grid-column: 1 / -1;
+  }
+
+  .admin-main {
+    padding: 25px 18px;
+  }
+
+  .admin-topbar {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .admin-statistics {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .admin-stat-card {
+    padding: 16px;
+  }
+}
+
+/* Tombol Logout Admin */
+.admin-logout {
+  background-color: #8b5e4b;
+  color: #ffffff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-left: 15px;
+}
+
+.admin-logout:hover {
+  background-color: #6f4637;
+}

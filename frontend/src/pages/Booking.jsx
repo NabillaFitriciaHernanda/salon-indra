@@ -1,0 +1,229 @@
+import { useState, useEffect, useRef } from "react";
+import "./Booking.css";
+
+function Booking() {
+    const [booking, setBooking] = useState({
+    nama: "",
+    whatsapp: "",
+    layanan: "",
+    tanggal: "",
+    waktu: "",
+    kodePromo: "",
+  });
+    const [pesan, setPesan] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const pesanRef = useRef(null);
+
+    useEffect(() => {
+      if (pesan) {
+        pesanRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    }, [pesan]);
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  setPesan("");
+  setLoading(true);
+
+  try {
+    const response = await fetch("http://localhost:5000/api/booking", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(booking),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message);
+    }
+
+    setPesan(result.message);
+
+    setBooking({
+      nama: "",
+      whatsapp: "",
+      layanan: "",
+      tanggal: "",
+      waktu: "",
+      kodePromo: "",
+    });
+  } catch (error) {
+    setPesan(error.message || "Terjadi kesalahan saat mengajukan booking.");
+  } finally {
+    setLoading(false);
+  }
+};
+
+  return (
+    <main className="booking-page">
+     <div className="booking-page-header">
+        <a href="/" className="booking-back">
+          ← KEMBALI KE BERANDA
+        </a>
+
+        <span className="section-label">INDR’A BEAUTY STUDIO</span>
+        <h1>Book Your Visit.</h1>
+        <p>
+          Jadwalkan waktu untuk merawat dan memanjakan rambutmu.
+        </p>
+        <p>
+          Isi formulir berikut untuk mengajukan booking.
+        </p>
+      </div>
+
+      <form
+        className="booking-form"
+        onSubmit={handleSubmit}
+      >
+        {pesan && (
+          <div
+            ref={pesanRef}
+            className={`booking-message ${pesan.includes("berhasil") ? "success" : "error"}`}
+          >
+            {pesan}
+          </div>
+        )}
+
+        <div className="form-group">
+          <label>Nama Lengkap</label>
+          <input
+            type="text"
+            placeholder="Masukkan nama lengkap"
+            value={booking.nama}
+            onChange={(e) =>
+              setBooking({ ...booking, nama: e.target.value })
+            }
+            required
+          />
+        </div>
+
+        <div className="form-group">
+          <label>Nomor WhatsApp</label>
+          <input
+            type="tel"
+            placeholder="Contoh: 081222177509"
+            pattern="08[0-9]{8,11}"
+            title="Masukkan nomor WhatsApp yang diawali 08 dan terdiri dari 10–13 digit."
+            value={booking.whatsapp}
+            onChange={(e) =>
+              setBooking({ ...booking, whatsapp: e.target.value })
+            }
+            required
+          />
+        </div>
+
+        <div className="form-group">
+          <label>Pilih Layanan</label>
+          <select
+            value={booking.layanan}
+            onChange={(e) =>
+              setBooking({ ...booking, layanan: e.target.value })
+            }
+            required
+          >
+            <option value="" disabled>
+              Pilih layanan perawatan
+            </option>
+            <option>Gunting Pria</option>
+            <option>Gunting Wanita</option>
+            <option>Cuci Blow</option>
+            <option>Creambath</option>
+            <option>Masker Rambut</option>
+            <option>Keratin Treatment</option>
+            <option>Smoothing</option>
+            <option>Cat Rambut Pria</option>
+            <option>Cat Rambut Wanita</option>
+            <option>Highlight</option>
+            <option>Balayage</option>
+          </select>
+        </div>
+
+        <div className="form-row">
+          <div className="form-group">
+            <label>Tanggal Booking</label>
+           <input
+            type="date"
+            min={new Date().toISOString().split("T")[0]}
+            value={booking.tanggal}
+            required
+            onChange={(e) => {
+              const selectedDate = new Date(e.target.value + "T00:00:00");
+
+              if (selectedDate.getDay() === 2) {
+                e.target.setCustomValidity(
+                  "Maaf, salon tutup setiap hari Selasa. Silakan pilih tanggal lain."
+                );
+              } else {
+                e.target.setCustomValidity("");
+              }
+
+              setBooking({ ...booking, tanggal: e.target.value });
+              e.target.reportValidity();
+            }}
+          />
+          </div>
+
+          <div className="form-group">
+            <label>Waktu Booking</label>
+            <input
+            type="time"
+            value={booking.waktu}
+            required
+            onChange={(e) => {
+              setBooking({ ...booking, waktu: e.target.value });
+            }}
+            onBlur={(e) => {
+              const selectedTime = e.target.value;
+
+              if (!selectedTime) return;
+
+              if (selectedTime < "10:00" || selectedTime > "20:00") {
+                e.target.setCustomValidity(
+                  "Maaf, jam booking hanya tersedia pukul 10.00–20.00. Silakan pilih waktu lain."
+                );
+                e.target.reportValidity();
+              } else {
+                e.target.setCustomValidity("");
+              }
+            }}
+          />
+          </div>
+        </div>
+
+        <div className="form-group">
+          <label>Kode Promo <span>(Opsional)</span></label>
+          <input
+            type="text"
+            placeholder="Masukkan kode promo jika ada"
+            value={booking.kodePromo}
+            onChange={(e) =>
+              setBooking({ ...booking, kodePromo: e.target.value })
+            }
+          />
+        </div>
+
+        <button
+          type="submit"
+          className="booking-submit"
+          disabled={loading}
+        >
+          {loading ? "MENGIRIM..." : "AJUKAN BOOKING ↗"}
+        </button>
+
+        <p className="booking-note">
+          Jadwal booking akan diperiksa dan dikonfirmasi oleh admin.
+        </p>
+      </form>
+    </main>
+  );
+}
+
+export default Booking;
