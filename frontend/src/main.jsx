@@ -6,6 +6,7 @@ import App from './App.jsx'
 import Booking from './pages/Booking.jsx'
 import AdminLogin from './pages/AdminLogin.jsx'
 import AdminDashboard from './pages/AdminDashboard.jsx'
+import AdminBookings from './pages/AdminBookings.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -15,6 +16,7 @@ createRoot(document.getElementById('root')).render(
       <Route path="/booking" element={<Booking />} />
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin/dashboard" element={<AdminDashboard />} />
+      <Route path="/admin/bookings" element={<AdminBookings />} />
     </Routes>
     </BrowserRouter>
   </StrictMode>,

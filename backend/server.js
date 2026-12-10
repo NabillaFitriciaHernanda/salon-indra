@@ -319,6 +319,80 @@ app.get("/api/admin/dashboard-stats", verifikasiAdmin, async (req, res) => {
     }
 });
 
+// Mengambil seluruh data booking untuk admin
+app.get("/api/admin/bookings", verifikasiAdmin, async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT
+                b.id_booking,
+                b.nama_pelanggan,
+                b.no_whatsapp,
+                l.nama_layanan,
+                b.tanggal_booking,
+                b.waktu_booking,
+                b.status_booking,
+                b.kode_promo
+             FROM booking b
+             JOIN layanan l ON b.id_layanan = l.id_layanan
+             ORDER BY b.tanggal_booking DESC, b.waktu_booking DESC`
+        );
+
+        res.json(result.rows);
+
+    } catch (error) {
+        console.error("Gagal mengambil seluruh booking:", error.message);
+
+        res.status(500).json({
+            message: "Gagal mengambil data booking."
+        });
+    }
+});
+
+
+ // Mengubah status booking oleh admin
+app.put("/api/admin/bookings/:id/status", verifikasiAdmin, async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { status_booking } = req.body;
+
+        const daftarStatus = [
+            "Menunggu Konfirmasi",
+            "Dikonfirmasi",
+            "Ditolak"
+        ];
+
+        if (!daftarStatus.includes(status_booking)) {
+            return res.status(400).json({
+                message: "Status booking tidak valid."
+            });
+        }
+
+        const result = await pool.query(
+            `UPDATE booking
+             SET status_booking = $1
+             WHERE id_booking = $2
+             RETURNING id_booking, status_booking`,
+            [status_booking, id]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                message: "Data booking tidak ditemukan."
+            });
+        }
+
+        res.json({
+            message: "Status booking berhasil diperbarui.",
+            data: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Gagal mengubah status booking:", error.message);
+        res.status(500).json({
+            message: "Gagal mengubah status booking."
+        });
+    }
+});
 
 // Menjalankan server
 app.listen(PORT, () => {

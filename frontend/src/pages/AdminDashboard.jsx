@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import "./AdminDashboard.css";
 
 function AdminDashboard() {
@@ -49,7 +49,7 @@ useEffect(() => {
 
   if (!token) return;
 
-  fetch("http://localhost:5000/api/admin/recent-bookings", {
+  fetch("http://localhost:5000/api/admin/bookings", {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`
@@ -110,7 +110,7 @@ useEffect(() => {
           <p className="admin-menu-label">MENU UTAMA</p>
 
           <a href="#dashboard" className="active">Dashboard</a>
-          <a href="#booking">Booking</a>
+          <Link to="/admin/bookings">Booking</Link>
           <a href="#layanan">Layanan</a>
           <a href="#promosi">Promosi</a>
 
