@@ -265,6 +265,61 @@ app.get("/api/admin/protected", verifikasiAdmin, (req, res) => {
     });
 });
 
+
+// Mengambil statistik dashboard admin
+app.get("/api/admin/dashboard-stats", verifikasiAdmin, async (req, res) => {
+    try {
+        const [
+            totalBooking,
+            bookingPending,
+            totalLayanan,
+            promoAktif
+        ] = await Promise.all([
+            // Menghitung seluruh booking
+            pool.query(
+                "SELECT COUNT(*)::int AS total FROM booking"
+            ),
+
+            // Menghitung booking yang menunggu konfirmasi
+            pool.query(
+                `SELECT COUNT(*)::int AS total
+                 FROM booking
+                 WHERE status_booking = 'Menunggu Konfirmasi'`
+            ),
+
+            // Menghitung layanan yang aktif
+            pool.query(
+                `SELECT COUNT(*)::int AS total
+                 FROM layanan
+                 WHERE status = 'Aktif'`
+            ),
+
+            // Menghitung promo yang masih aktif dan berlaku
+            pool.query(
+                `SELECT COUNT(*)::int AS total
+                 FROM promosi
+                 WHERE status = 'Aktif'
+                 AND CURRENT_DATE BETWEEN tanggal_mulai AND tanggal_selesai`
+            )
+        ]);
+
+        res.json({
+            totalBooking: totalBooking.rows[0].total,
+            bookingPending: bookingPending.rows[0].total,
+            totalLayanan: totalLayanan.rows[0].total,
+            promoAktif: promoAktif.rows[0].total
+        });
+
+    } catch (error) {
+        console.error("Gagal mengambil statistik dashboard:", error.message);
+
+        res.status(500).json({
+            message: "Gagal mengambil statistik dashboard."
+        });
+    }
+});
+
+
 // Menjalankan server
 app.listen(PORT, () => {
     console.log(`Server berjalan di http://localhost:${PORT}`);

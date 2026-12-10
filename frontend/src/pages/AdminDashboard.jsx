@@ -1,9 +1,16 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./AdminDashboard.css";
 
 function AdminDashboard() {
   const navigate = useNavigate();
+  const [statistik, setStatistik] = useState({
+    totalBooking: 0,
+    bookingPending: 0,
+    totalLayanan: 0,
+    promoAktif: 0
+  });
+  const [bookingTerbaru, setBookingTerbaru] = useState([]);
   const handleLogout = () => {
   sessionStorage.removeItem("adminToken");
   sessionStorage.removeItem("adminData");
@@ -36,6 +43,58 @@ function AdminDashboard() {
       navigate("/admin/login", { replace: true });
     });
 }, [navigate]);
+
+useEffect(() => {
+  const token = sessionStorage.getItem("adminToken");
+
+  if (!token) return;
+
+  fetch("http://localhost:5000/api/admin/recent-bookings", {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  })
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Gagal mengambil booking terbaru");
+      }
+
+      return response.json();
+    })
+    .then((data) => {
+      setBookingTerbaru(data);
+    })
+    .catch((error) => {
+      console.error("Gagal mengambil booking terbaru:", error);
+    });
+}, []);
+
+useEffect(() => {
+  const token = sessionStorage.getItem("adminToken");
+
+  if (!token) return;
+
+  fetch("http://localhost:5000/api/admin/dashboard-stats", {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  })
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Gagal mengambil statistik dashboard");
+      }
+
+      return response.json();
+    })
+    .then((data) => {
+      setStatistik(data);
+    })
+    .catch((error) => {
+      console.error("Gagal mengambil statistik:", error);
+    });
+}, []);
 
   return (
     <div className="admin-dashboard">
@@ -97,29 +156,72 @@ function AdminDashboard() {
         <section className="admin-statistics">
           <div className="admin-stat-card">
             <p>Total Booking</p>
-            <h3>0</h3>
+            <h3>{statistik.totalBooking}</h3>
           </div>
 
           <div className="admin-stat-card">
             <p>Menunggu Konfirmasi</p>
-            <h3>0</h3>
+            <h3>{statistik.bookingPending}</h3>
           </div>
 
           <div className="admin-stat-card">
             <p>Total Layanan</p>
-            <h3>0</h3>
+            <h3>{statistik.totalLayanan}</h3>
           </div>
 
           <div className="admin-stat-card">
             <p>Promo Aktif</p>
-            <h3>0</h3>
+            <h3>{statistik.promoAktif}</h3>
           </div>
         </section>
 
         <section className="admin-recent">
-          <h2>Aktivitas Booking Terbaru</h2>
-          <p>Data booking terbaru akan ditampilkan di sini.</p>
-        </section>
+        <h2>Aktivitas Booking Terbaru</h2>
+
+        {bookingTerbaru.length > 0 ? (
+          <div className="admin-recent-table-wrapper">
+            <table className="admin-recent-table">
+              <thead>
+                <tr>
+                  <th>Nama Pelanggan</th>
+                  <th>Layanan</th>
+                  <th>Tanggal</th>
+                  <th>Waktu</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {bookingTerbaru.map((booking) => (
+                  <tr key={booking.id_booking}>
+                    <td>{booking.nama_pelanggan}</td>
+                    <td>{booking.nama_layanan}</td>
+                    <td>
+                      {new Date(booking.tanggal_booking).toLocaleDateString(
+                        "id-ID",
+                        {
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                          timeZone: "UTC"
+                        }
+                      )}
+                    </td>
+                    <td>{String(booking.waktu_booking).slice(0, 5)}</td>
+                    <td>
+                      <span className="admin-status">
+                        {booking.status_booking}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p>Belum ada data booking.</p>
+        )}
+      </section>
 
       </main>
     </div>

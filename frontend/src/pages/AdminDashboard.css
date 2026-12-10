@@ -161,12 +161,60 @@
 .admin-recent h2 {
   font-family: "Playfair Display", serif;
   font-size: 21px;
-  margin: 0 0 15px;
+  margin: 0 0 22px;
 }
 
 .admin-recent p {
   font-size: 13px;
   color: #918477;
+}
+
+/* TABEL BOOKING */
+.admin-recent-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-recent-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-recent-table th {
+  background: #f5efe8;
+  color: #594334;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 14px 16px;
+  white-space: nowrap;
+}
+
+.admin-recent-table td {
+  color: #6f6257;
+  font-size: 13px;
+  padding: 15px 16px;
+  border-bottom: 1px solid #eee7df;
+  white-space: nowrap;
+}
+
+.admin-recent-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-recent-table tbody tr:hover {
+  background: #faf6f1;
+}
+
+/* STATUS BOOKING */
+.admin-status {
+  display: inline-block;
+  background: #f5ead8;
+  color: #987044;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 /* RESPONSIVE */
