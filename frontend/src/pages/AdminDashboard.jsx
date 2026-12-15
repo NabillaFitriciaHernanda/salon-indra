@@ -111,8 +111,8 @@ useEffect(() => {
 
           <a href="#dashboard" className="active">Dashboard</a>
           <Link to="/admin/bookings">Booking</Link>
-          <a href="#layanan">Layanan</a>
-          <a href="#promosi">Promosi</a>
+          <Link to="/admin/layanan">Layanan</Link>
+          <Link to="/admin/promosi">Promosi</Link>
 
           <p className="admin-menu-label">KONTEN WEBSITE</p>
 

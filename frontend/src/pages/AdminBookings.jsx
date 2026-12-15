@@ -131,6 +131,7 @@ function AdminBookings() {
                   <th>Layanan</th>
                   <th>Tanggal</th>
                   <th>Waktu</th>
+                  <th>Kode Promo</th>
                   <th>Status</th>
                 </tr>
               </thead>
@@ -157,6 +158,9 @@ function AdminBookings() {
                     </td>
                     <td>
                       {String(booking.waktu_booking).slice(0, 5)}
+                    </td>
+                    <td>
+                      {booking.kode_promo || "—"}
                     </td>
                     <td>
                         <select

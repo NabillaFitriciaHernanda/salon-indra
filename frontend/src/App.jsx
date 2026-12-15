@@ -92,6 +92,7 @@ function App() {
   const [selectedService, setSelectedService] = useState(null);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   const [services, setServices] = useState([]);
+  const [promosi, setPromosi] = useState([]);
 
   useEffect(() => {
   const fetchServices = async () => {
@@ -110,6 +111,25 @@ function App() {
   };
 
   fetchServices();
+}, []);
+
+useEffect(() => {
+  const fetchPromosi = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/promosi");
+
+      if (!response.ok) {
+        throw new Error("Gagal mengambil data promosi");
+      }
+
+      const data = await response.json();
+      setPromosi(data);
+    } catch (error) {
+      console.error("Gagal mengambil promosi:", error);
+    }
+  };
+
+  fetchPromosi();
 }, []);
 
   useEffect(() => {
@@ -459,15 +479,37 @@ function App() {
     </span>
 
     <h2>
-      Something Special
+      Special Offers
       <br />
-      <span>Is Coming.</span>
+      <span>Just For You.</span>
     </h2>
 
-    <p>
-      Temukan penawaran spesial untuk memberikan perhatian
-      lebih pada keindahan dan kesehatan rambutmu.
-    </p>
+    {promosi.length > 0 ? (
+      promosi.map((item) => (
+        <div className="promo-item" key={item.id_promosi}>
+          <h3>{item.judul}</h3>
+          <p>{item.deskripsi}</p>
+          <p>
+            Kode Promo: <strong>{item.kode_promo}</strong>
+          </p>
+          <p>
+            Periode:{" "}
+            {new Date(item.tanggal_mulai).toLocaleDateString("id-ID", {
+              timeZone: "Asia/Jakarta",
+            })}
+            {" – "}
+            {new Date(item.tanggal_selesai).toLocaleDateString("id-ID", {
+              timeZone: "Asia/Jakarta",
+            })}
+          </p>
+        </div>
+      ))
+    ) : (
+      <p>
+        Saat ini belum ada penawaran spesial.
+        Nantikan promo menarik dari INDR’A Beauty Studio.
+      </p>
+    )}
 
     <a
       href="https://wa.me/6281222177509"

@@ -1,0 +1,215 @@
+.admin-promotions-page {
+  min-height: 100vh;
+  padding: 50px 5%;
+  background: #f7f4ee;
+  font-family: "DM Sans", sans-serif;
+  color: #3d332c;
+}
+
+.admin-promotions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 38px;
+}
+
+.promotions-eyebrow {
+  color: #9b8069;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.admin-promotions-header h1 {
+  margin: 14px 0 8px;
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+  font-weight: 500;
+}
+
+.admin-promotions-header p {
+  margin: 0;
+  color: #8b8179;
+  font-size: 14px;
+}
+
+.btn-back-promotions {
+  padding: 12px 20px;
+  border: 1px solid #ded5ca;
+  border-radius: 7px;
+  color: #5c4a3d;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.promotions-container {
+  padding: 26px;
+  background: #fff;
+  border: 1px solid #eee9e2;
+  border-radius: 14px;
+}
+
+.promotions-table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.promotions-table th {
+  padding: 16px;
+  background: #f5f0e8;
+  color: #806c5b;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.promotions-table td {
+  padding: 16px;
+  border-bottom: 1px solid #eee9e2;
+  font-size: 14px;
+}
+
+.promotions-table th:last-child,
+.promotions-table td:last-child {
+  text-align: center;
+}
+
+/* Form Pengelolaan Promosi */
+.promotions-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.btn-add-promotion {
+  padding: 12px 20px;
+  background: #80634f;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-add-promotion:hover {
+  background: #604936;
+}
+
+.promotion-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+  padding: 24px;
+  background: #faf8f5;
+  border: 1px solid #eee9e2;
+  border-radius: 12px;
+}
+
+.promotion-form h2 {
+  grid-column: 1 / -1;
+  margin: 0 0 8px;
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.promotion-form > div:not(.promotion-form-actions) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.promotion-form label {
+  color: #5c4a3d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.promotion-form input,
+.promotion-form textarea,
+.promotion-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ded5ca;
+  border-radius: 7px;
+  background: #fff;
+  color: #3d332c;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.promotion-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.promotion-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-close-promotion,
+.btn-save-promotion {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-close-promotion {
+  background: #eee8e1;
+  color: #604936;
+}
+
+.btn-save-promotion {
+  background: #80634f;
+  color: #fff;
+}
+
+.btn-save-promotion:hover {
+  background: #604936;
+}
+
+/* Tombol Aksi Tabel Promosi */
+.promotions-table button {
+  padding: 8px 16px;
+  margin: 0 3px;
+  border: none;
+  border-radius: 6px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-edit-promotion {
+  background: #f3eee8;
+  color: #80634f;
+}
+
+.btn-edit-promotion:hover {
+  background: #80634f;
+  color: #fff;
+}
+
+.btn-delete-promotion {
+  background: #f8e8e5;
+  color: #a34e43;
+}
+
+.btn-delete-promotion:hover {
+  background: #a34e43;
+  color: #fff;
+}

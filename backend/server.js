@@ -79,6 +79,396 @@ app.get("/api/layanan", async (req, res) => {
     }
 });
 
+// Mengambil data promosi aktif untuk halaman utama
+app.get("/api/promosi", async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT
+                id_promosi,
+                judul,
+                deskripsi,
+                kode_promo,
+                tanggal_mulai,
+                tanggal_selesai
+             FROM promosi
+             WHERE status = 'Aktif'
+             AND CURRENT_DATE BETWEEN tanggal_mulai AND tanggal_selesai
+             ORDER BY id_promosi DESC`
+        );
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Gagal mengambil data promosi:", error.message);
+
+        res.status(500).json({
+            message: "Gagal mengambil data promosi."
+        });
+    }
+});
+
+// Mengambil seluruh data layanan untuk admin
+app.get("/api/admin/layanan", verifikasiAdmin, async (req, res) => {
+    try {
+        const result = await pool.query(
+            "SELECT * FROM layanan ORDER BY id_layanan"
+        );
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Gagal mengambil data layanan admin:", error.message);
+
+        res.status(500).json({
+            message: "Gagal mengambil data layanan."
+        });
+    }
+});
+
+
+// Mengubah data layanan oleh admin
+app.put("/api/admin/layanan/:id", verifikasiAdmin, async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { nama_layanan, deskripsi, harga, durasi, status } = req.body;
+
+        if (!nama_layanan || !status) {
+            return res.status(400).json({
+                message: "Nama layanan dan status wajib diisi."
+            });
+        }
+
+        const result = await pool.query(
+            `UPDATE layanan
+             SET nama_layanan = $1,
+                 deskripsi = $2,
+                 harga = $3,
+                 durasi = $4,
+                 status = $5
+             WHERE id_layanan = $6
+             RETURNING *`,
+            [
+                nama_layanan,
+                deskripsi || null,
+                harga === "" || harga == null ? null : harga,
+                durasi === "" || durasi == null ? null : durasi,
+                status,
+                id
+            ]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                message: "Layanan tidak ditemukan."
+            });
+        }
+
+        res.json({
+            message: "Layanan berhasil diperbarui.",
+            data: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Gagal mengubah layanan:", error.message);
+
+        res.status(500).json({
+            message: "Gagal mengubah layanan."
+        });
+    }
+});
+
+
+ // Menghapus atau menonaktifkan layanan oleh admin
+app.delete("/api/admin/layanan/:id", verifikasiAdmin, async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        // Memeriksa apakah layanan sudah digunakan dalam booking
+        const booking = await pool.query(
+            `SELECT 1
+             FROM booking
+             WHERE id_layanan = $1
+             LIMIT 1`,
+            [id]
+        );
+
+        // Jika sudah digunakan, ubah status menjadi Nonaktif
+        if (booking.rowCount > 0) {
+            const result = await pool.query(
+                `UPDATE layanan
+                 SET status = 'Nonaktif'
+                 WHERE id_layanan = $1
+                 RETURNING id_layanan`,
+                [id]
+            );
+
+            if (result.rowCount === 0) {
+                return res.status(404).json({
+                    message: "Layanan tidak ditemukan."
+                });
+            }
+
+            return res.json({
+                message: "Layanan sudah digunakan dalam booking. Status berhasil diubah menjadi Nonaktif."
+            });
+        }
+
+        // Jika belum pernah digunakan, hapus permanen
+        const result = await pool.query(
+            `DELETE FROM layanan
+             WHERE id_layanan = $1
+             RETURNING id_layanan`,
+            [id]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                message: "Layanan tidak ditemukan."
+            });
+        }
+
+        res.json({
+            message: "Layanan berhasil dihapus."
+        });
+
+    } catch (error) {
+        console.error("Gagal menghapus layanan:", error.message);
+
+        res.status(500).json({
+            message: "Terjadi kesalahan saat menghapus layanan."
+        });
+    }
+});
+
+
+// Mengambil seluruh data promosi untuk admin
+app.get("/api/admin/promosi", verifikasiAdmin, async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT
+                id_promosi,
+                judul,
+                deskripsi,
+                kode_promo,
+                TO_CHAR(tanggal_mulai, 'YYYY-MM-DD') AS tanggal_mulai,
+                TO_CHAR(tanggal_selesai, 'YYYY-MM-DD') AS tanggal_selesai,
+                status
+             FROM promosi
+             ORDER BY id_promosi`
+        );
+
+        res.json(result.rows);
+
+    } catch (error) {
+        console.error("Gagal mengambil data promosi:", error.message);
+
+        res.status(500).json({
+            message: "Gagal mengambil data promosi."
+        });
+    }
+});
+
+// Menambahkan promosi baru oleh admin
+app.post("/api/admin/promosi", verifikasiAdmin, async (req, res) => {
+    try {
+        const {
+            judul,
+            deskripsi,
+            kode_promo,
+            tanggal_mulai,
+            tanggal_selesai,
+            status
+        } = req.body;
+
+        if (
+            !judul ||
+            !kode_promo ||
+            !tanggal_mulai ||
+            !tanggal_selesai ||
+            !status
+        ) {
+            return res.status(400).json({
+                message: "Judul, kode promo, tanggal mulai, tanggal selesai, dan status wajib diisi."
+            });
+        }
+
+        if (new Date(tanggal_selesai) < new Date(tanggal_mulai)) {
+            return res.status(400).json({
+                message: "Tanggal selesai tidak boleh sebelum tanggal mulai."
+            });
+        }
+
+        const result = await pool.query(
+            `INSERT INTO promosi
+             (judul, deskripsi, kode_promo, tanggal_mulai, tanggal_selesai, status)
+             VALUES ($1, $2, $3, $4, $5, $6)
+             RETURNING *`,
+            [
+                judul,
+                deskripsi || null,
+                kode_promo.trim().toUpperCase(),
+                tanggal_mulai,
+                tanggal_selesai,
+                status
+            ]
+        );
+
+        res.status(201).json({
+            message: "Promosi berhasil ditambahkan.",
+            data: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Gagal menambahkan promosi:", error.message);
+
+        res.status(500).json({
+            message: "Gagal menambahkan promosi."
+        });
+    }
+});
+
+
+// Mengubah data promosi oleh admin
+app.put("/api/admin/promosi/:id", verifikasiAdmin, async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const {
+            judul,
+            deskripsi,
+            kode_promo,
+            tanggal_mulai,
+            tanggal_selesai,
+            status
+        } = req.body;
+
+        if (
+            !judul ||
+            !kode_promo ||
+            !tanggal_mulai ||
+            !tanggal_selesai ||
+            !status
+        ) {
+            return res.status(400).json({
+                message: "Judul, kode promo, tanggal mulai, tanggal selesai, dan status wajib diisi."
+            });
+        }
+
+        if (new Date(tanggal_selesai) < new Date(tanggal_mulai)) {
+            return res.status(400).json({
+                message: "Tanggal selesai tidak boleh sebelum tanggal mulai."
+            });
+        }
+
+        const result = await pool.query(
+            `UPDATE promosi
+             SET judul = $1,
+                 deskripsi = $2,
+                 kode_promo = $3,
+                 tanggal_mulai = $4,
+                 tanggal_selesai = $5,
+                 status = $6
+             WHERE id_promosi = $7
+             RETURNING *`,
+            [
+                judul,
+                deskripsi || null,
+                kode_promo.trim().toUpperCase(),
+                tanggal_mulai,
+                tanggal_selesai,
+                status,
+                id
+            ]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                message: "Promosi tidak ditemukan."
+            });
+        }
+
+        res.json({
+            message: "Promosi berhasil diperbarui.",
+            data: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Gagal mengubah promosi:", error.message);
+
+        res.status(500).json({
+            message: "Gagal mengubah promosi."
+        });
+    }
+});
+
+
+// Menghapus promosi oleh admin
+app.delete("/api/admin/promosi/:id", verifikasiAdmin, async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const result = await pool.query(
+            `DELETE FROM promosi
+             WHERE id_promosi = $1
+             RETURNING id_promosi`,
+            [id]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                message: "Promosi tidak ditemukan."
+            });
+        }
+
+        res.json({
+            message: "Promosi berhasil dihapus."
+        });
+
+    } catch (error) {
+        console.error("Gagal menghapus promosi:", error.message);
+
+        res.status(500).json({
+            message: "Promosi gagal dihapus."
+        });
+    }
+});
+
+// Menambahkan layanan baru oleh admin
+app.post("/api/admin/layanan", verifikasiAdmin, async (req, res) => {
+    try {
+        const { nama_layanan, deskripsi, harga, durasi, status } = req.body;
+
+        if (!nama_layanan || !status) {
+            return res.status(400).json({
+                message: "Nama layanan dan status wajib diisi."
+            });
+        }
+
+        const result = await pool.query(
+            `INSERT INTO layanan
+             (nama_layanan, deskripsi, harga, durasi, status)
+             VALUES ($1, $2, $3, $4, $5)
+             RETURNING *`,
+            [
+                nama_layanan,
+                deskripsi || null,
+                harga === "" || harga == null ? null : harga,
+                durasi === "" || durasi == null ? null : durasi,
+                status
+            ]
+        );
+
+        res.status(201).json({
+            message: "Layanan berhasil ditambahkan.",
+            data: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Gagal menambahkan layanan:", error.message);
+
+        res.status(500).json({
+            message: "Gagal menambahkan layanan."
+        });
+    }
+});
 
 // Menyimpan booking pelanggan
 app.post("/api/booking", async (req, res) => {

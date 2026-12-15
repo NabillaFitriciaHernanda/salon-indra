@@ -1,0 +1,271 @@
+
+.admin-services-page {
+  min-height: 100vh;
+  padding: 45px 5%;
+  background: #f7f3ed;
+  color: #40352c;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Header — disamakan dengan halaman Booking */
+.admin-services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 35px;
+}
+
+.services-eyebrow {
+  color: #a18465;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.admin-services-header h1 {
+  margin: 10px 0;
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.admin-services-header p {
+  margin: 0;
+  color: #8b8075;
+  font-size: 14px;
+}
+
+.btn-back-dashboard {
+  padding: 12px 18px;
+  border: 1px solid #d8cbbd;
+  border-radius: 6px;
+  background: transparent;
+  color: #594638;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-back-dashboard:hover {
+  background: #594638;
+  color: white;
+}
+
+/* Tombol tambah layanan */
+.services-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.btn-add-service {
+  padding: 12px 20px;
+  background: #80634f;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-add-service:hover {
+  background: #624936;
+}
+
+/* Card dan tabel layanan */
+.admin-services-card {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #eee5da;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(64, 53, 46, 0.04);
+  overflow-x: auto;
+}
+
+.admin-services-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-services-table th {
+  padding: 16px;
+  background: #f5f0e8;
+  color: #766354;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-services-table td {
+  padding: 16px;
+  border-bottom: 1px solid #eee9e2;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.admin-services-table td:last-child {
+  text-align: center;
+}
+
+.admin-services-table th:last-child {
+  text-align: center;
+}
+
+.admin-services-table button {
+  padding: 8px 16px;
+  margin-right: 6px;
+  border: none;
+  border-radius: 6px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-services-table .btn-edit-service {
+  background: #f3eee8;
+  color: #80634f;
+}
+
+.admin-services-table .btn-edit-service:hover {
+  background: #80634f;
+  color: #fff;
+}
+
+.admin-services-table .btn-delete-service {
+  background: #f8e8e5;
+  color: #a34e43;
+}
+
+.admin-services-table .btn-delete-service:hover {
+  background: #a34e43;
+  color: #fff;
+}
+
+.admin-services-table button:hover {
+  background: #80634f;
+  color: #fff;
+}
+
+.admin-services-table tbody tr:hover {
+  background: #fcfaf7;
+}
+
+.admin-services-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Form layanan */
+.service-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.service-form-actions {
+  display: contents;
+}
+
+.service-form-actions .btn-close-form {
+  grid-column: 1;
+  grid-row: 4; 
+  justify-self: start;
+}
+
+.service-form-actions .btn-add-service {
+  grid-column: 2;
+  grid-row: 3;
+  width: 100%;
+  min-height: 50px;
+}
+
+.service-form-actions .btn-add-service {
+  width: 100%;
+}
+
+.service-form > div:not(.service-form-actions) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.service-form label {
+  color: #5d4b3f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.service-form input,
+.service-form textarea,
+.service-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e5d9cc;
+  border-radius: 8px;
+  background: #fffdfa;
+  color: #40352e;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.service-form input:focus,
+.service-form textarea:focus,
+.service-form select:focus {
+  border-color: #80634f;
+}
+
+.service-form textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.btn-close-form {
+  margin-top: 12px;
+  padding: 10px 20px;
+  background: #f3eee8;
+  color: #80644f;
+  border: 1px solid #d8c9ba;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-close-form:hover {
+  background: #e8ddd1;
+  color: #5e4939;
+}
+
+/* Tampilan mobile */
+@media (max-width: 768px) {
+  .admin-services-page {
+    padding: 28px 18px;
+  }
+
+  .admin-services-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-services-header h1 {
+    font-size: 29px;
+  }
+
+  .service-form {
+    grid-template-columns: 1fr;
+  }
+}
