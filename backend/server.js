@@ -106,6 +106,24 @@ app.get("/api/promosi", async (req, res) => {
     }
 });
 
+// Mengambil data ulasan pelanggan
+app.get("/api/ulasan", async (req, res) => {
+    try {
+        const result = await pool.query(`
+            SELECT id_ulasan, nama_pengulas, rating, komentar, tanggal_ulasan
+            FROM ulasan
+            ORDER BY tanggal_ulasan DESC
+        `);
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Gagal mengambil data ulasan:", error);
+        res.status(500).json({
+            message: "Gagal mengambil data ulasan"
+        });
+    }
+});
+
 // Mengambil seluruh data layanan untuk admin
 app.get("/api/admin/layanan", verifikasiAdmin, async (req, res) => {
     try {

@@ -5,17 +5,17 @@ const slides = [
   {
     image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1800",
     slogan: "BEAUTY STARTS WITH YOU.",
-    meaning: "Keindahan dimulai dari dirimu."
+    meaning: "Nikmati perawatan rambut profesional bersama hairstylist berpengalaman."
   },
   {
     image: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1800",
     slogan: "YOUR STYLE, YOUR STORY.",
-    meaning: "Gayamu adalah ceritamu."
+    meaning: "Temukan gaya rambut yang mencerminkan kepribadianmu."
   },
   {
-    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1800",
+    image: "https://images.unsplash.com/photo-1761839256791-6a93f89fb8b0?w=1800",
     slogan: "A MOMENT FOR YOURSELF.",
-    meaning: "Waktu istimewa untuk dirimu."
+    meaning: "Luangkan waktu untuk merawat dan memanjakan dirimu."
   }
 ];
 
@@ -61,7 +61,7 @@ const galleryPhotos = [
     title: "Haircut Style"
   },
   {
-    image: "https://images.unsplash.com/photo-1560869713-da86a9ec6d7b?w=800",
+    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800",
     category: "HAIR COLORING",
     title: "Color Transformation"
   },
@@ -93,6 +93,8 @@ function App() {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   const [services, setServices] = useState([]);
   const [promosi, setPromosi] = useState([]);
+  const [ulasan, setUlasan] = useState([]);
+  const [activeMenu, setActiveMenu] = useState("beranda");
 
   useEffect(() => {
   const fetchServices = async () => {
@@ -132,6 +134,25 @@ useEffect(() => {
   fetchPromosi();
 }, []);
 
+useEffect(() => {
+  const fetchUlasan = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/ulasan");
+
+      if (!response.ok) {
+        throw new Error("Gagal mengambil data ulasan");
+      }
+
+      const data = await response.json();
+      setUlasan(data);
+    } catch (error) {
+      console.error("Gagal mengambil ulasan:", error);
+    }
+  };
+
+  fetchUlasan();
+}, []);
+
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((current) => (current + 1) % slides.length);
@@ -168,103 +189,204 @@ useEffect(() => {
   );
 };
 
-  return (
-    <div className="website">
+return (
+  <div className="website">
+ 
+<header className="navbar">
+  <a href="#beranda" className="logo">
+    <img
+      src="/iconsalon.png"
+      alt="Logo INDR’A Beauty Studio"
+      className="logo-icon"
+    />
 
-      <header className="navbar">
-        <a href="#beranda" className="logo">
-          INDR’A
-          <span>BEAUTY STUDIO</span>
-        </a>
+    <span className="logo-text">
+      <strong>INDR’A</strong>
+      <small>BEAUTY STUDIO</small>
+    </span>
+  </a>
 
-        <nav className="nav-menu">
-          <a href="#beranda">Beranda</a>
-          <a href="#tentang">Tentang</a>
-          <a href="#layanan">Layanan</a>
-          <a href="#layanan">Galeri</a>
-          <a href="#promo">Promo</a>
-        </nav>
+<nav className="nav-menu">
+  <a href="#beranda" className={activeMenu === "beranda" ? "active" : ""} onClick={() => setActiveMenu("beranda")}>Beranda</a>
+  <a href="#tentang" className={activeMenu === "tentang" ? "active" : ""} onClick={() => setActiveMenu("tentang")}>Tentang</a>
+  <a href="#layanan" className={activeMenu === "layanan" ? "active" : ""} onClick={() => setActiveMenu("layanan")}>Layanan</a>
+  <a href="#harga" className={activeMenu === "harga" ? "active" : ""} onClick={() => setActiveMenu("harga")}>Harga</a>
+  <a href="#galeri" className={activeMenu === "galeri" ? "active" : ""} onClick={() => setActiveMenu("galeri")}>Galeri</a>
+  <a href="#testimoni" className={activeMenu === "testimoni" ? "active" : ""} onClick={() => setActiveMenu("testimoni")}>Testimoni</a>
+  <a href="#promo" className={activeMenu === "promo" ? "active" : ""} onClick={() => setActiveMenu("promo")}>Promo</a>
+</nav>
 
-        <a href="/booking" className="nav-button">
-          BUAT JANJI ↗
-        </a>
-      </header>
+  <a href="/booking" className="nav-button">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="16" rx="2"
+        stroke="currentColor" strokeWidth="1.8"/>
+      <path d="M7 3V7M17 3V7M3 10H21"
+        stroke="currentColor" strokeWidth="1.8"/>
+    </svg>
+    Booking Sekarang
+    <span>↗</span>
+  </a>
+</header>
 
-      <section className="hero" id="beranda">
-        <img
-          key={slide.image}
-          src={slide.image}
-          alt="Suasana salon"
-          className="hero-background"
+
+
+     
+<section className="hero" id="beranda">
+  <img
+    key={slide.image}
+    src={slide.image}
+    alt="Model dan gaya rambut"
+    className="hero-background"
+  />
+
+  <div className="hero-overlay"></div>
+
+  <div className="hero-content">
+  <span className="hero-label">SALON INDR’A · PADANG</span>
+
+  <h1>BEAUTY STARTS<br />WITH YOU.</h1>
+
+  <h2 className="hero-subtitle">
+    Keindahan dimulai dari dirimu.
+  </h2>
+
+  <p>
+    Perawatan rambut profesional dengan hasil maksimal,
+    ditangani oleh hair stylist berpengalaman.
+  </p>
+
+  <div className="hero-actions">
+    <a href="/booking" className="hero-button">
+      Booking Sekarang ↗
+    </a>
+
+    <a href="#layanan" className="hero-secondary">
+      Lihat Layanan
+    </a>
+  </div>
+</div>
+
+<div className="hero-info">
+  <div className="hero-info-item">
+    <span>◷</span>
+    <div>
+      <strong>10.00 – 20.00</strong>
+      <small>Jam Operasional</small>
+    </div>
+  </div>
+
+  <div className="hero-info-item">
+    <span>▢</span>
+    <div>
+      <strong>Tutup Setiap</strong>
+      <small>Selasa</small>
+    </div>
+  </div>
+
+  <div className="hero-info-item">
+    <span>⌖</span>
+    <div>
+      <strong>Padang</strong>
+      <small>Sumatera Barat</small>
+    </div>
+  </div>
+</div>
+
+  <div className="slider-controls">
+    <button
+      onClick={() =>
+        setActiveSlide((activeSlide - 1 + slides.length) % slides.length)
+      }
+      aria-label="Foto sebelumnya"
+    >
+      ←
+    </button>
+
+    <div className="slider-dots">
+      {slides.map((item, index) => (
+        <button
+          key={index}
+          className={activeSlide === index ? "active" : ""}
+          onClick={() => setActiveSlide(index)}
+          aria-label={`Foto ${index + 1}`}
         />
+      ))}
+    </div>
 
-        <div className="hero-overlay"></div>
+    <button
+      onClick={() =>
+        setActiveSlide((activeSlide + 1) % slides.length)
+      }
+      aria-label="Foto berikutnya"
+    >
+      →
+    </button>
+  </div>
 
-        <div className="hero-content">
-          <span className="hero-label">SALON INDR’A · PADANG</span>
+  <span className="hero-count">
+    0{activeSlide + 1} / 0{slides.length}
+  </span>
+</section>
 
-          <h1>{slide.slogan}</h1>
 
-          <p>{slide.meaning}</p>
+      
+{/* ===== KEUNGGULAN SALON ===== */}
+<section className="salon-benefits">
+  <div className="benefit-item">
+    <span>01</span>
+    <h3>Hair Care</h3>
+    <p>Perawatan rambut untuk menjaga keindahan dan kesehatannya.</p>
+  </div>
 
-          <a href="#layanan" className="hero-button">
-            JELAJAHI LAYANAN <span>↗</span>
-          </a>
-        </div>
+  <div className="benefit-item">
+    <span>02</span>
+    <h3>Style & Beauty</h3>
+    <p>Pilihan gaya rambut yang mendukung penampilanmu.</p>
+  </div>
 
-        <div className="slider-controls">
-          <button
-            onClick={() =>
-              setActiveSlide((activeSlide - 1 + slides.length) % slides.length)
-            }
-            aria-label="Foto sebelumnya"
-          >
-            ←
-          </button>
+  <div className="benefit-item">
+    <span>03</span>
+    <h3>Comfortable Space</h3>
+    <p>Ruang untuk menikmati waktu perawatan dengan nyaman.</p>
+  </div>
 
-          <div className="slider-dots">
-            {slides.map((item, index) => (
-              <button
-                key={index}
-                className={activeSlide === index ? "active" : ""}
-                onClick={() => setActiveSlide(index)}
-                aria-label={`Foto ${index + 1}`}
-              />
-            ))}
-          </div>
+  <div className="benefit-item">
+    <span>04</span>
+    <h3>Easy Booking</h3>
+    <p>Pesan jadwal perawatan dengan mudah melalui website.</p>
+  </div>
+</section>
 
-          <button
-            onClick={() =>
-              setActiveSlide((activeSlide + 1) % slides.length)
-            }
-            aria-label="Foto berikutnya"
-          >
-            →
-          </button>
-        </div>
 
-        <span className="hero-count">
-          0{activeSlide + 1} / 0{slides.length}
-        </span>
-      </section>
 
-      <section className="about" id="tentang">
-        <div className="about-image">
-          <img
-            src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1000"
-            alt="Interior salon"
-          />
-        </div>
+<section className="about" id="tentang">
+  <div className="about-image">
+    <img
+      src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1000"
+      alt="Interior INDR’A Beauty Studio"
+    />
+  </div>
 
-        <div className="about-text">
-          <span className="section-label">TENTANG KAMI</span>
-          <h2>Ruang untuk tampil lebih percaya diri.</h2>
-          <p>
-            Tempat merawat rambut dan menemukan gaya terbaikmu.
-          </p>
-          <a href="#layanan">KENALI LAYANAN KAMI ↗</a>
-        </div>
-      </section>
+  <div className="about-text">
+    <span className="section-label">TENTANG KAMI</span>
+    <h2>INDR’A Beauty Studio</h2>
+    <p>
+      Salon profesional di Padang yang menghadirkan berbagai
+      layanan perawatan rambut dengan kualitas terbaik,
+      didukung oleh stylist berpengalaman untuk membantu kamu
+      tampil lebih percaya diri.
+    </p>
+    <a href="#layanan">Selengkapnya ↗</a>
+  </div>
+
+  <div className="about-slogan">
+    <div className="slogan-icon">✧</div>
+    <h3>Your Hair,<br />Our Care.</h3>
+    <span></span>
+  </div>
+</section>
+
+
 
       <section className="services" id="layanan">
         <div className="section-title">
@@ -272,7 +394,6 @@ useEffect(() => {
             <span className="section-label">PILIHAN PERAWATAN</span>
             <h2>Layanan Kami</h2>
           </div>
-          <a href="/booking">BUAT JANJI ↗</a>
         </div>
 
         
@@ -298,48 +419,77 @@ useEffect(() => {
 </div>
 </section> 
       
-<section className="pricelist" id="pricelist">
-  <div className="section-title">
-    <div>
-      <span className="section-label">DAFTAR HARGA</span>
-      <h2>Pricelist</h2>
-      <p>Pilihan perawatan untuk rambutmu.</p>
-    </div>
+
+<section className="pricelist" id="harga">
+  <div className="pricelist-intro">
+    <span className="section-label">DAFTAR HARGA</span>
+    <h2>Daftar Harga<br />Layanan</h2>
+    <p>
+      Cek berbagai pilihan layanan perawatan
+      rambut di INDR’A Beauty Studio.
+    </p>
+    <a href="/booking" className="pricelist-button">
+      Booking Sekarang ↗
+    </a>
   </div>
 
   <div className="price-list">
-  {services.map((service) => {
-    const harga = service.harga
-      ? Number(service.harga).toLocaleString("id-ID")
-      : null;
+    {[0, 1].map((column) => {
+      const midpoint = Math.ceil(services.length / 2);
+      const columnServices = column === 0
+        ? services.slice(0, midpoint)
+        : services.slice(midpoint);
 
-    const hargaMulai = [
-      "Keratin Treatment",
-      "Smoothing",
-      "Cat Rambut Pria",
-      "Cat Rambut Wanita"
-    ];
+      return (
+        <div className="price-column" key={column}>
+          {columnServices.map((service) => {
+            const harga = service.harga
+              ? Number(service.harga).toLocaleString("id-ID")
+              : null;
 
-    return (
-      <div className="price-item" key={service.id_layanan}>
-        <span>{service.nama_layanan}</span>
-        <strong>
-          {harga
-            ? `${hargaMulai.includes(service.nama_layanan) ? "Mulai " : ""}Rp${harga}`
-            : "Hubungi salon"}
-        </strong>
-      </div>
-    );
-  })}
-</div>
+            const hargaMulai = [
+              "Keratin Treatment",
+              "Smoothing",
+              "Cat Rambut Pria",
+              "Cat Rambut Wanita"
+            ];
 
-  <p className="price-note">
-    *Harga sementara dan dapat berubah sesuai kondisi serta panjang rambut.
-  </p>
+            return (
+              <div className="price-item" key={service.id_layanan}>
+                <span className="price-service">                
+                  <span className="price-icon">
+                    {service.nama_layanan.toLowerCase().includes("cat") ||
+                    service.nama_layanan.toLowerCase().includes("warna") ||
+                    service.nama_layanan.toLowerCase().includes("highlight") ||
+                    service.nama_layanan.toLowerCase().includes("balayage")
+                      ? "🎨 "
+                      : service.nama_layanan.toLowerCase().includes("keratin") ||
+                        service.nama_layanan.toLowerCase().includes("smoothing") ||
+                        service.nama_layanan.toLowerCase().includes("masker") ||
+                        service.nama_layanan.toLowerCase().includes("creambath")
+                        ? "✨ "
+                        : " ✂ "}
+                  </span>
+
+                  {service.nama_layanan}
+                </span>
+
+                <strong>
+                  {harga
+                    ? `${hargaMulai.includes(service.nama_layanan) ? "Mulai " : ""}Rp${harga}`
+                    : "Hubungi salon"}
+                </strong>
+              </div>
+            );
+          })}
+        </div>
+      );
+    })}
+  </div>
 </section>
 
 
-
+{/* ===== POPUP DETAIL LAYANAN ===== */}
 {selectedService && (
   <div
     className="service-modal-overlay"
@@ -373,89 +523,30 @@ useEffect(() => {
         <h3>Pilihan Layanan & Harga</h3>
 
         <div className="modal-price-list">
-  {getServiceItems(selectedService.name).map((item) => {
-    const harga = item.harga
-      ? Number(item.harga).toLocaleString("id-ID")
-      : null;
+          {getServiceItems(selectedService.name).map((item) => {
+            const harga = item.harga
+              ? Number(item.harga).toLocaleString("id-ID")
+              : null;
 
-    const hargaMulai = [
-      "Keratin Treatment",
-      "Smoothing",
-      "Cat Rambut Pria",
-      "Cat Rambut Wanita"
-    ];
+            const hargaMulai = [
+              "Keratin Treatment",
+              "Smoothing",
+              "Cat Rambut Pria",
+              "Cat Rambut Wanita"
+            ];
 
-    return (
-      <div className="modal-price-item" key={item.id_layanan}>
-        <span>{item.nama_layanan}</span>
-        <strong>
-          {harga
-            ? `${hargaMulai.includes(item.nama_layanan) ? "Mulai " : ""}Rp${harga}`
-            : "Hubungi salon"}
-        </strong>
-      </div>
-    );
-  })}
-</div>
-
-<section className="gallery" id="galeri">
-  <div className="section-title">
-    <div>
-      <span className="section-label">OUR WORKS</span>
-      <h2>Galeri Kami</h2>
-      <p>Inspirasi gaya dan hasil perawatan rambut di INDR’A.</p>
-    </div>
-  </div>
-
-  <div className="gallery-grid">
-    {galleryPhotos.map((photo, index) => (
-      <div
-        className="gallery-card"
-        key={index}
-        onClick={() => setSelectedPhoto(photo)}
-      >
-        <img src={photo.image} alt={photo.title} />
-
-        <div className="gallery-overlay">
-          <span>{photo.category}</span>
-          <h3>{photo.title}</h3>
-          <small>LIHAT FOTO ↗</small>
+            return (
+              <div className="modal-price-item" key={item.id_layanan}>
+                <span>{item.nama_layanan}</span>
+                <strong>
+                  {harga
+                    ? `${hargaMulai.includes(item.nama_layanan) ? "Mulai " : ""}Rp${harga}`
+                    : "Hubungi salon"}
+                </strong>
+              </div>
+            );
+          })}
         </div>
-      </div>
-    ))}
-  </div>
-</section>
-
-
-{selectedPhoto && (
-  <div
-    className="gallery-lightbox"
-    onClick={() => setSelectedPhoto(null)}
-  >
-    <button
-      className="gallery-lightbox-close"
-      onClick={() => setSelectedPhoto(null)}
-      aria-label="Tutup foto"
-    >
-      ×
-    </button>
-
-    <div
-      className="gallery-lightbox-content"
-      onClick={(e) => e.stopPropagation()}
-    >
-      <img
-        src={selectedPhoto.image}
-        alt={selectedPhoto.title}
-      />
-
-      <div className="gallery-lightbox-caption">
-        <span>{selectedPhoto.category}</span>
-        <h3>{selectedPhoto.title}</h3>
-      </div>
-    </div>
-  </div>
-)}
 
         <a
           href="/booking"
@@ -527,30 +618,152 @@ useEffect(() => {
 </section>
 
 
-      <section className="booking" id="booking">
-  <span className="section-label">
-    WAKTUNYA MEMANJAKAN DIRI
-  </span>
+{/* ===== GALERI & TESTIMONI ===== */}
+<section className="gallery-testimonial" id="galeri">
+  {/* GALERI */}
+  <div className="gallery-panel">
+    <div className="mini-section-heading">
+      <div>
+        <h2>Galeri INDR’A</h2>
+        <p>Lihat hasil perawatan rambut dari pelanggan kami.</p>
+      </div>
+      <a href="#galeri" className="gallery-more">
+        <span>Lihat Galeri</span>
+        <span>↗</span>
+      </a>
+    </div>
 
-  <h2>Siap tampil berbeda?</h2>
+    <div className="gallery-mini-grid">
+      {galleryPhotos.slice(0, 4).map((photo, index) => (
+        <button
+          type="button"
+          className="gallery-mini-card"
+          key={index}
+          onClick={() => setSelectedPhoto(photo)}
+        >
+          <img src={photo.image} alt={photo.title} />
+        </button>
+      ))}
+    </div>
+  </div>
 
-  <a href="/booking">
-    PESAN JADWALMU ↗
-  </a>
+  {/* TESTIMONI */}
+  <div className="testimonial-panel" id="testimoni">
+    <div className="mini-section-heading">
+      <div>
+        <h2>Testimoni Pelanggan</h2>
+        <p>Apa kata mereka tentang layanan kami?</p>
+      </div>
+    </div>
+
+    <div className="testimonial-content">
+      {ulasan.length === 0 ? (
+        <p className="testimonial-empty">
+          Belum ada ulasan pelanggan.
+        </p>
+      ) : (
+        <p className="testimonial-empty">
+          Ulasan pelanggan tersedia.
+        </p>
+      )}
+    </div>
+  </div>
+
 </section>
 
-      <footer id="kontak">
-        <div className="footer-brand">
-          <h2>INDR’A</h2>
-          <span>BEAUTY STUDIO</span>
-        </div>
 
-        <div className="footer-bottom">
-          <span>© 2026 SALON INDR’A</span>
-          <span>PADANG, SUMATERA BARAT</span>
-          <a href="#beranda">KEMBALI KE ATAS ↑</a>
-        </div>
-      </footer>
+{/* ===== GALLERY LIGHTBOX ===== */}
+{selectedPhoto && (
+  <div
+    className="gallery-lightbox"
+    onClick={() => setSelectedPhoto(null)}
+  >
+    <div
+      className="gallery-lightbox-content"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <button
+        className="gallery-lightbox-close"
+        onClick={() => setSelectedPhoto(null)}
+        aria-label="Tutup foto"
+      >
+        ×
+      </button>
+
+      <img
+        src={selectedPhoto.image}
+        alt={selectedPhoto.title}
+      />
+
+      <div className="gallery-lightbox-caption">
+        <span>{selectedPhoto.category}</span>
+        <h3>{selectedPhoto.title}</h3>
+      </div>
+    </div>
+  </div>
+)}
+
+
+      
+<section className="booking" id="booking">
+  <div className="booking-icon">✂</div>
+
+  <div className="booking-content">
+    <h2>Yuk, Buat Janji Sekarang!</h2>
+    <p>
+      Dapatkan layanan terbaik untuk rambut dan kecantikanmu
+      bersama INDR’A Beauty Studio.
+    </p>
+  </div>
+</section>
+
+
+      
+<footer className="footer" id="kontak">
+  <div className="footer-main">
+    <div className="footer-brand">
+      <img src="/iconsalon.png" alt="Logo INDR’A Beauty Studio" />
+      <span>INDR’A BEAUTY STUDIO</span>
+    </div>
+
+    <div className="footer-info">
+      <span className="footer-icon">⌖</span>
+      <div>
+        <strong>Alamat Salon</strong>
+        <p>Jl. Kpg Nias V no 62, Padang<br />Padang, Sumatera Barat</p>
+      </div>
+    </div>
+
+    <div className="footer-info">
+      <span className="footer-icon">☎</span>
+      <div>
+        <strong>Hubungi Kami</strong>
+        <p>+62 812-2217-7509</p>
+      </div>
+    </div>
+
+    <div className="footer-info">
+      <span className="footer-icon">◷</span>
+      <div>
+        <strong>Jam Operasional</strong>
+        <p>Senin–Minggu: 10.00–20.00 WIB<br />Selasa: Tutup</p>
+      </div>
+    </div>
+
+    <div className="footer-social">
+      <strong>Ikuti Kami</strong>
+      <div>
+        <a href="https://instagram.com/" target="_blank" rel="noreferrer">◎</a>
+        <a href="https://tiktok.com/" target="_blank" rel="noreferrer">♪</a>
+      </div>
+    </div>
+  </div>
+
+  <div className="footer-bottom">
+    <span>© 2026 SALON INDR’A. All Rights Reserved.</span>
+    <a href="#beranda">KEMBALI KE ATAS ↑</a>
+  </div>
+</footer>
 
     </div>
   );
