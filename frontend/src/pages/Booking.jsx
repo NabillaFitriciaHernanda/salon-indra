@@ -70,53 +70,67 @@ function Booking() {
       </a>
 
       <div className="booking-layout">
-        <section className="booking-info">
-          <span className="section-label">INDR’A BEAUTY STUDIO</span>
+        
+<section className="booking-info">
+  <div className="booking-info-content">
+    <div className="booking-brand">
+      <img src="/iconsalon.png" alt="Logo INDR’A" />
+      <span>INDR’A BEAUTY STUDIO</span>
+    </div>
 
-          <h1>
-            Book Your
-            <br />
-            <span>Visit.</span>
-          </h1>
+    <span className="section-label">WELCOME TO INDR’A</span>
 
-          <p className="booking-description">
-            Jadwalkan waktu untuk merawat dan memanjakan rambutmu.
-            Nikmati pengalaman perawatan rambut profesional bersama
-            INDR’A Beauty Studio.
-          </p>
+    <h1>
+      Your Beauty,
+      <br />
+      <span>Your Moment.</span>
+    </h1>
 
-          <div className="booking-info-divider"></div>
+    <p className="booking-description">
+      Luangkan waktu untuk merawat dan memanjakan rambutmu.
+      Nikmati pengalaman perawatan rambut profesional
+      bersama INDR’A Beauty Studio.
+    </p>
 
-          <div className="booking-detail">
-            <span className="booking-detail-icon">◷</span>
-            <div>
-              <h3>Jam Operasional</h3>
-              <p>Senin–Minggu, 10.00–20.00 WIB</p>
-              <p>Selasa: Tutup</p>
-            </div>
-          </div>
+    <div className="booking-info-divider"></div>
 
-          <div className="booking-detail">
-            <span className="booking-detail-icon">⌖</span>
-            <div>
-              <h3>Alamat Salon</h3>
-              <p>Jl. Khatib Sulaiman No. 45</p>
-              <p>Padang, Sumatera Barat</p>
-            </div>
-          </div>
+    <div className="booking-detail">
+      <span className="booking-detail-icon">◷</span>
+      <div>
+        <h3>Jam Operasional</h3>
+        <p>Senin–Minggu, 10.00–20.00 WIB</p>
+        <p>Selasa: Tutup</p>
+      </div>
+    </div>
 
-          <div className="booking-detail">
-            <span className="booking-detail-icon">☎</span>
-            <div>
-              <h3>Hubungi Kami</h3>
-              <p>+62 812-2217-7509</p>
-            </div>
-          </div>
+    <div className="booking-detail">
+      <span className="booking-detail-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </svg>
+      </span>
+      <div>
+        <h3>Alamat Salon</h3>
+        <p>Jl. Kpg Nias V no 62, Padang</p>
+        <p>Sumatera Barat</p>
+      </div>
+    </div>
 
-          <p className="booking-info-note">
-            Your Hair, Our Care.
-          </p>
-        </section>
+    <div className="booking-detail">
+      <span className="booking-detail-icon">☎</span>
+      <div>
+        <h3>Hubungi Kami</h3>
+        <p>+62 812-2217-7509</p>
+      </div>
+    </div>
+
+    <p className="booking-info-note">
+      Your Hair, Our Care.
+    </p>
+  </div>
+</section>
+
 
         <section className="booking-form-section">
           <div className="booking-form-heading">

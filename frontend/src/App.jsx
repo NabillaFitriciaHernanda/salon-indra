@@ -91,6 +91,7 @@ function App() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [selectedService, setSelectedService] = useState(null);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [showAllGallery, setShowAllGallery] = useState(false);
   const [services, setServices] = useState([]);
   const [promosi, setPromosi] = useState([]);
   const [ulasan, setUlasan] = useState([]);
@@ -227,9 +228,6 @@ return (
     <span>↗</span>
   </a>
 </header>
-
-
-
      
 <section className="hero" id="beranda">
   <img
@@ -378,16 +376,10 @@ return (
     </p>
     <a href="#layanan">Selengkapnya ↗</a>
   </div>
-
-  <div className="about-slogan">
-    <div className="slogan-icon">✧</div>
-    <h3>Your Hair,<br />Our Care.</h3>
-    <span></span>
-  </div>
 </section>
 
 
-
+<section className="services-pricelist">
       <section className="services" id="layanan">
         <div className="section-title">
           <div>
@@ -417,9 +409,8 @@ return (
     </button>
   ))}
 </div>
-</section> 
+</section>
       
-
 <section className="pricelist" id="harga">
   <div className="pricelist-intro">
     <span className="section-label">DAFTAR HARGA</span>
@@ -433,61 +424,53 @@ return (
     </a>
   </div>
 
-  <div className="price-list">
-    {[0, 1].map((column) => {
-      const midpoint = Math.ceil(services.length / 2);
-      const columnServices = column === 0
-        ? services.slice(0, midpoint)
-        : services.slice(midpoint);
+  
+<div className="price-list">
+  {services.map((service) => {
+    const harga = service.harga
+      ? Number(service.harga).toLocaleString("id-ID")
+      : null;
 
-      return (
-        <div className="price-column" key={column}>
-          {columnServices.map((service) => {
-            const harga = service.harga
-              ? Number(service.harga).toLocaleString("id-ID")
-              : null;
+    const hargaMulai = [
+      "Keratin Treatment",
+      "Smoothing",
+      "Cat Rambut Pria",
+      "Cat Rambut Wanita"
+    ];
 
-            const hargaMulai = [
-              "Keratin Treatment",
-              "Smoothing",
-              "Cat Rambut Pria",
-              "Cat Rambut Wanita"
-            ];
+    const ikonLayanan = {
+      "Gunting Pria": "✂",
+      "Gunting Wanita": "✂",
+      "Cuci Blow": "♨",
+      "Masker Rambut": "✧",
+      "Keratin Treatment": "❋",
+      "Smoothing": "〰",
+      "Cat Rambut Pria": "◈",
+      "Cat Rambut Wanita": "◈",
+      "Highlight": "✦",
+      "Balayage": "✧"
+    };
 
-            return (
-              <div className="price-item" key={service.id_layanan}>
-                <span className="price-service">                
-                  <span className="price-icon">
-                    {service.nama_layanan.toLowerCase().includes("cat") ||
-                    service.nama_layanan.toLowerCase().includes("warna") ||
-                    service.nama_layanan.toLowerCase().includes("highlight") ||
-                    service.nama_layanan.toLowerCase().includes("balayage")
-                      ? "🎨 "
-                      : service.nama_layanan.toLowerCase().includes("keratin") ||
-                        service.nama_layanan.toLowerCase().includes("smoothing") ||
-                        service.nama_layanan.toLowerCase().includes("masker") ||
-                        service.nama_layanan.toLowerCase().includes("creambath")
-                        ? "✨ "
-                        : " ✂ "}
-                  </span>
+    return (
+      <div className="price-item" key={service.id_layanan}>
+        <span className="price-service">
+          <span className="price-icon">
+            {ikonLayanan[service.nama_layanan] || "✧"}
+          </span>
+          {service.nama_layanan}
+        </span>
 
-                  {service.nama_layanan}
-                </span>
-
-                <strong>
-                  {harga
-                    ? `${hargaMulai.includes(service.nama_layanan) ? "Mulai " : ""}Rp${harga}`
-                    : "Hubungi salon"}
-                </strong>
-              </div>
-            );
-          })}
-        </div>
-      );
-    })}
-  </div>
+        <strong>
+          {harga
+            ? `${hargaMulai.includes(service.nama_layanan) ? "Mulai " : ""}Rp${harga}`
+            : "Hubungi salon"}
+        </strong>
+      </div>
+    );
+  })}
+</div>  
 </section>
-
+</section>
 
 {/* ===== POPUP DETAIL LAYANAN ===== */}
 {selectedService && (
@@ -627,10 +610,14 @@ return (
         <h2>Galeri INDR’A</h2>
         <p>Lihat hasil perawatan rambut dari pelanggan kami.</p>
       </div>
-      <a href="#galeri" className="gallery-more">
-        <span>Lihat Galeri</span>
+      <button
+        type="button"
+        className="gallery-more"
+        onClick={() => setShowAllGallery(!showAllGallery)}
+      >
+        <span>{showAllGallery ? "Tutup Galeri" : "Lihat Galeri"}</span>
         <span>↗</span>
-      </a>
+      </button>
     </div>
 
     <div className="gallery-mini-grid">
@@ -644,8 +631,69 @@ return (
           <img src={photo.image} alt={photo.title} />
         </button>
       ))}
+        </div>
+  </div>
+
+ {/* GALERI LENGKAP MODAL */}
+{showAllGallery && (
+  <div
+    className="gallery-full-overlay"
+    onClick={() => setShowAllGallery(false)}
+  >
+    <div
+      className="gallery-full-modal"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="gallery-full-header">
+        <div>
+          <h2>Galeri INDR’A</h2>
+          <p>Lihat hasil perawatan rambut dari pelanggan kami.</p>
+        </div>
+
+        <button
+          type="button"
+          className="gallery-full-close"
+          onClick={() => setShowAllGallery(false)}
+          aria-label="Tutup galeri"
+        >
+          ×
+        </button>
+      </div>
+
+      {[
+        { value: "HAIRCUT", label: "Potongan Rambut" },
+        { value: "HAIR COLORING", label: "Pewarnaan Rambut" },
+        { value: "HAIR TREATMENT", label: "Perawatan Rambut" }
+      ].map((category) => {
+        const photos = galleryPhotos.filter(
+          (photo) => photo.category === category.value
+        );
+
+        if (photos.length === 0) return null;
+
+        return (
+          <div className="gallery-category" key={category.value}>
+            <h3>{category.label}</h3>
+
+            <div className="gallery-full-grid">
+              {photos.map((photo, index) => (
+                <button
+                  type="button"
+                  className="gallery-full-card"
+                  key={`${category.value}-${index}`}
+                  onClick={() => setSelectedPhoto(photo)}
+                >
+                  <img src={photo.image} alt={photo.title} />
+                  <span>{photo.title}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      })}
     </div>
   </div>
+)}
 
   {/* TESTIMONI */}
   <div className="testimonial-panel" id="testimoni">
@@ -703,65 +751,87 @@ return (
   </div>
 )}
 
-
-      
-<section className="booking" id="booking">
-  <div className="booking-icon">✂</div>
-
-  <div className="booking-content">
-    <h2>Yuk, Buat Janji Sekarang!</h2>
-    <p>
-      Dapatkan layanan terbaik untuk rambut dan kecantikanmu
-      bersama INDR’A Beauty Studio.
-    </p>
-  </div>
-</section>
-
-
-      
 <footer className="footer" id="kontak">
   <div className="footer-main">
+
+    {/* LOGO */}
     <div className="footer-brand">
       <img src="/iconsalon.png" alt="Logo INDR’A Beauty Studio" />
       <span>INDR’A BEAUTY STUDIO</span>
     </div>
 
+    {/* ALAMAT */}
     <div className="footer-info">
-      <span className="footer-icon">⌖</span>
-      <div>
-        <strong>Alamat Salon</strong>
-        <p>Jl. Kpg Nias V no 62, Padang<br />Padang, Sumatera Barat</p>
+      <div className="footer-heading">
+        <span className="footer-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+        </span>
+        <strong>Alamat</strong>
       </div>
+      <p>
+        Jl. Kpg Nias V no 62, Padang<br />
+        Sumatera Barat
+      </p>
     </div>
 
+    {/* KONTAK */}
     <div className="footer-info">
-      <span className="footer-icon">☎</span>
-      <div>
+      <div className="footer-heading">
+        <span className="footer-icon">☎</span>
         <strong>Hubungi Kami</strong>
-        <p>+62 812-2217-7509</p>
       </div>
+      <a href="https://wa.me/6281222177509" target="_blank" rel="noreferrer">
+        +62 812-2217-7509
+      </a>
     </div>
 
+    {/* JAM OPERASIONAL */}
     <div className="footer-info">
-      <span className="footer-icon">◷</span>
-      <div>
+      <div className="footer-heading">
+        <span className="footer-icon">◷</span>
         <strong>Jam Operasional</strong>
-        <p>Senin–Minggu: 10.00–20.00 WIB<br />Selasa: Tutup</p>
       </div>
+      <p>
+        Senin–Minggu<br />
+        10.00–20.00 WIB<br />
+        <span>Selasa: Tutup</span>
+      </p>
     </div>
 
-    <div className="footer-social">
-      <strong>Ikuti Kami</strong>
+    {/* SOSIAL MEDIA */}
+   <div className="footer-social">
+      <strong>
+        <svg className="footer-heart" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+        </svg>
+        Ikuti Kami
+      </strong>
+
       <div>
-        <a href="https://instagram.com/" target="_blank" rel="noreferrer">◎</a>
-        <a href="https://tiktok.com/" target="_blank" rel="noreferrer">♪</a>
+        <a href="https://instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.8" className="icon-fill" />
+          </svg>
+        </a>
+
+        <a href="https://tiktok.com/" target="_blank" rel="noreferrer" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16 3c.3 2.4 1.7 3.8 4 4v3.2a8.5 8.5 0 0 1-4-1.2v6.5a5.5 5.5 0 1 1-5.5-5.5c.5 0 1 .1 1.5.2v3.4a2.2 2.2 0 1 0 .8 1.7V3H16Z" />
+          </svg>
+        </a>
       </div>
     </div>
   </div>
 
+  {/* FOOTER BOTTOM */}
   <div className="footer-bottom">
-    <span>© 2026 SALON INDR’A. All Rights Reserved.</span>
-    <a href="#beranda">KEMBALI KE ATAS ↑</a>
+    <span>© 2026 INDR’A Beauty Studio. All Rights Reserved.</span>
+    <a href="#beranda">Kembali ke Atas <span>↑</span></a>
   </div>
 </footer>
 

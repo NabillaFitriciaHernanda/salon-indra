@@ -32,96 +32,139 @@
 
 /* Layout utama */
 .booking-layout {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  align-items: center;
-  gap: 75px;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: stretch;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(16, 40, 61, 0.10);
 }
 
 /* Informasi salon kiri */
 .booking-info {
-  padding: 25px 0;
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  padding: 42px 35px;
+  overflow: hidden;
+  border-radius: 10px 0 0 10px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 29, 46, 0.82),
+      rgba(10, 29, 46, 0.96)
+    ),
+    url("https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1200")
+    center / cover no-repeat;
+  color: #FFFFFF;
 }
 
-.booking-info .section-label,
-.booking-form-heading .section-label {
-  color: #B89559;
+.booking-info-content {
+  position: relative;
+  z-index: 1;
+}
+
+.booking-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 45px;
+}
+
+.booking-brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.booking-brand span {
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.booking-info .section-label {
+  color: #D8B477;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 3px;
 }
 
 .booking-info h1 {
-  margin: 22px 0;
-  color: #10283D;
+  margin: 18px 0;
+  color: #FFFFFF;
   font-family: "Playfair Display", serif;
-  font-size: clamp(48px, 6vw, 72px);
+  font-size: clamp(38px, 4vw, 54px);
   font-weight: 500;
-  line-height: 1.05;
+  line-height: 1.15;
 }
 
 .booking-info h1 span {
-  color: #B89559;
+  color: #D8B477;
   font-style: italic;
 }
 
 .booking-description {
-  max-width: 420px;
-  color: #766F67;
-  font-size: 13px;
-  line-height: 2;
+  max-width: 350px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
+  line-height: 1.9;
 }
 
 .booking-info-divider {
-  width: 75px;
+  width: 65px;
   height: 2px;
-  margin: 30px 0;
+  margin: 27px 0;
   background: #D8B477;
 }
 
 .booking-detail {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 25px;
+  gap: 14px;
+  margin-bottom: 22px;
 }
 
 .booking-detail-icon {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #D8B477;
+  border: 1px solid rgba(216, 180, 119, 0.8);
   border-radius: 50%;
-  color: #B89559;
-  font-size: 20px;
+  color: #D8B477;
+  font-size: 18px;
 }
 
 .booking-detail h3 {
-  margin: 2px 0 7px;
-  color: #10283D;
+  margin: 2px 0 6px;
+  color: #FFFFFF;
   font-size: 13px;
   font-weight: 600;
 }
 
 .booking-detail p {
   margin: 3px 0;
-  color: #766F67;
+  color: rgba(255, 255, 255, 0.75);
   font-size: 11px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 .booking-info-note {
-  margin-top: 35px;
-  color: #B89559;
+  margin-top: 30px;
+  color: #D8B477;
   font-family: "Playfair Display", serif;
-  font-size: 24px;
+  font-size: 26px;
   font-style: italic;
 }
+
 
 /* Form kanan */
 .booking-form-section {
@@ -261,11 +304,6 @@
 
 /* Tampilan tablet dan HP */
 @media (max-width: 900px) {
-  .booking-layout {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-  }
-
   .booking-form-section {
     padding: 28px;
   }
@@ -282,11 +320,13 @@
 
   .booking-layout {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 0;
+    border-radius: 10px;
   }
 
   .booking-info {
-    padding: 10px 0;
+    padding: 35px 25px;
+    border-radius: 10px 10px 0 0;
   }
 
   .booking-info h1 {
@@ -295,6 +335,7 @@
 
   .booking-form-section {
     padding: 25px 20px;
+    border-radius: 0 0 10px 10px;
   }
 
   .booking-form-heading h2 {
@@ -305,4 +346,14 @@
     grid-template-columns: 1fr;
     gap: 0;
   }
+}
+
+.booking-detail-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

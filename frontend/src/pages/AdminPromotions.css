@@ -1,20 +1,28 @@
+/* =====================================
+   ADMIN PROMOTIONS - INDR'A BEAUTY STUDIO
+===================================== */
+
 .admin-promotions-page {
   min-height: 100vh;
-  padding: 50px 5%;
-  background: #f7f4ee;
+  padding: 45px 5%;
+  background: #F7F1E8;
+  color: #10283D;
   font-family: "DM Sans", sans-serif;
-  color: #3d332c;
+  box-sizing: border-box;
 }
+
+/* HEADER */
 
 .admin-promotions-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 24px;
   margin-bottom: 38px;
 }
 
 .promotions-eyebrow {
-  color: #9b8069;
+  color: #B89559;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -22,6 +30,7 @@
 
 .admin-promotions-header h1 {
   margin: 14px 0 8px;
+  color: #10283D;
   font-family: "Playfair Display", serif;
   font-size: 38px;
   font-weight: 500;
@@ -29,54 +38,44 @@
 
 .admin-promotions-header p {
   margin: 0;
-  color: #8b8179;
+  color: #766F67;
   font-size: 14px;
+  line-height: 1.6;
 }
+
+/* BACK TO DASHBOARD */
 
 .btn-back-promotions {
   padding: 12px 20px;
-  border: 1px solid #ded5ca;
+  border: 1px solid #B89559;
   border-radius: 7px;
-  color: #5c4a3d;
+  background: #10283D;
+  color: #FFFFFF;
   text-decoration: none;
   font-size: 13px;
+  white-space: nowrap;
+  transition: 0.2s ease;
 }
+
+.btn-back-promotions:hover {
+  background: #D8B477;
+  border-color: #D8B477;
+  color: #10283D;
+}
+
+/* MAIN CONTAINER */
 
 .promotions-container {
   padding: 26px;
-  background: #fff;
-  border: 1px solid #eee9e2;
-  border-radius: 14px;
+  background: #FFFCF7;
+  border: 1px solid rgba(184, 149, 89, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(16, 40, 61, 0.06);
+  overflow-x: auto;
 }
 
-.promotions-table {
-  width: 100%;
-  margin-top: 20px;
-  border-collapse: collapse;
-}
+/* TOOLBAR */
 
-.promotions-table th {
-  padding: 16px;
-  background: #f5f0e8;
-  color: #806c5b;
-  font-size: 12px;
-  font-weight: 700;
-  text-align: left;
-  text-transform: uppercase;
-}
-
-.promotions-table td {
-  padding: 16px;
-  border-bottom: 1px solid #eee9e2;
-  font-size: 14px;
-}
-
-.promotions-table th:last-child,
-.promotions-table td:last-child {
-  text-align: center;
-}
-
-/* Form Pengelolaan Promosi */
 .promotions-toolbar {
   display: flex;
   justify-content: flex-end;
@@ -85,19 +84,71 @@
 
 .btn-add-promotion {
   padding: 12px 20px;
-  background: #80634f;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
+  background: #10283D;
+  color: #FFFFFF;
+  border: 1px solid #10283D;
+  border-radius: 7px;
+  font-family: "DM Sans", sans-serif;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: 0.2s ease;
 }
 
 .btn-add-promotion:hover {
-  background: #604936;
+  background: #D8B477;
+  border-color: #D8B477;
+  color: #10283D;
 }
+
+/* PROMOTION TABLE */
+
+.promotions-table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.promotions-table th {
+  padding: 16px;
+  background: #E9EEF2;
+  color: #10283D;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.promotions-table td {
+  padding: 16px;
+  border-bottom: 1px solid #EAE3D9;
+  color: #35495A;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.promotions-table th:last-child,
+.promotions-table td:last-child {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.promotions-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.promotions-table tbody tr:hover {
+  background: #F8F5EF;
+}
+
+.promotions-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* PROMOTION FORM */
 
 .promotion-form {
   display: grid;
@@ -105,14 +156,15 @@
   gap: 16px;
   margin: 24px 0;
   padding: 24px;
-  background: #faf8f5;
-  border: 1px solid #eee9e2;
-  border-radius: 12px;
+  background: #F7F1E8;
+  border: 1px solid rgba(184, 149, 89, 0.3);
+  border-radius: 10px;
 }
 
 .promotion-form h2 {
   grid-column: 1 / -1;
   margin: 0 0 8px;
+  color: #10283D;
   font-family: "Playfair Display", serif;
   font-size: 24px;
   font-weight: 500;
@@ -125,29 +177,42 @@
 }
 
 .promotion-form label {
-  color: #5c4a3d;
+  color: #10283D;
   font-size: 13px;
   font-weight: 600;
 }
+
+/* FORM INPUT */
 
 .promotion-form input,
 .promotion-form textarea,
 .promotion-form select {
   width: 100%;
   padding: 12px;
-  border: 1px solid #ded5ca;
+  border: 1px solid #D9DDE0;
   border-radius: 7px;
-  background: #fff;
-  color: #3d332c;
+  background: #FFFFFF;
+  color: #10283D;
   font-family: "DM Sans", sans-serif;
   font-size: 13px;
   box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.promotion-form input:focus,
+.promotion-form textarea:focus,
+.promotion-form select:focus {
+  border-color: #B89559;
+  box-shadow: 0 0 0 3px rgba(184, 149, 89, 0.12);
 }
 
 .promotion-form textarea {
   min-height: 90px;
   resize: vertical;
 }
+
+/* FORM ACTIONS */
 
 .promotion-form-actions {
   grid-column: 1 / -1;
@@ -160,28 +225,39 @@
 .btn-close-promotion,
 .btn-save-promotion {
   padding: 12px 20px;
-  border: none;
   border-radius: 7px;
+  font-family: "DM Sans", sans-serif;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .btn-close-promotion {
-  background: #eee8e1;
-  color: #604936;
+  background: #E9EEF2;
+  color: #10283D;
+  border: 1px solid #D4DDE4;
+}
+
+.btn-close-promotion:hover {
+  background: #D8B477;
+  border-color: #D8B477;
 }
 
 .btn-save-promotion {
-  background: #80634f;
-  color: #fff;
+  background: #10283D;
+  color: #FFFFFF;
+  border: 1px solid #10283D;
 }
 
 .btn-save-promotion:hover {
-  background: #604936;
+  background: #D8B477;
+  border-color: #D8B477;
+  color: #10283D;
 }
 
-/* Tombol Aksi Tabel Promosi */
+/* TABLE ACTION BUTTONS */
+
 .promotions-table button {
   padding: 8px 16px;
   margin: 0 3px;
@@ -195,21 +271,81 @@
 }
 
 .btn-edit-promotion {
-  background: #f3eee8;
-  color: #80634f;
+  background: #F3E9D5;
+  color: #806333;
 }
 
 .btn-edit-promotion:hover {
-  background: #80634f;
-  color: #fff;
+  background: #D8B477;
+  color: #10283D;
 }
 
 .btn-delete-promotion {
-  background: #f8e8e5;
-  color: #a34e43;
+  background: #F8E8E5;
+  color: #A34E43;
 }
 
 .btn-delete-promotion:hover {
-  background: #a34e43;
-  color: #fff;
+  background: #A34E43;
+  color: #FFFFFF;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .admin-promotions-page {
+    padding: 28px 18px;
+  }
+
+  .admin-promotions-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-promotions-header h1 {
+    font-size: 30px;
+  }
+
+  .promotions-container {
+    padding: 18px;
+  }
+
+  .promotions-table {
+    min-width: 650px;
+  }
+
+  .promotion-form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .promotion-form h2,
+  .promotion-form-actions {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-promotions-page {
+    padding: 24px 14px;
+  }
+
+  .admin-promotions-header h1 {
+    font-size: 26px;
+  }
+
+  .btn-back-promotions {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .promotion-form-actions {
+    flex-direction: column;
+  }
+
+  .btn-close-promotion,
+  .btn-save-promotion {
+    width: 100%;
+  }
 }

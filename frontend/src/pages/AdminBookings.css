@@ -2,11 +2,13 @@
 .admin-bookings-page {
   min-height: 100vh;
   padding: 45px 5%;
-  background: #f7f3ed;
-  color: #40352c;
+  background: #F7F1E8;
+  color: #10283D;
   font-family: "DM Sans", sans-serif;
+  box-sizing: border-box;
 }
 
+/* HEADER */
 .bookings-header {
   display: flex;
   justify-content: space-between;
@@ -16,7 +18,7 @@
 }
 
 .bookings-eyebrow {
-  color: #a18465;
+  color: #B89559;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -24,6 +26,7 @@
 
 .bookings-header h1 {
   margin: 10px 0;
+  color: #10283D;
   font-family: "Playfair Display", serif;
   font-size: 36px;
   font-weight: 500;
@@ -31,25 +34,29 @@
 
 .bookings-header p,
 .bookings-content-heading p {
-  color: #8b8075;
+  color: #766F67;
   font-size: 14px;
 }
 
 .bookings-back-button {
   padding: 12px 18px;
-  border: 1px solid #d8cbbd;
+  border: 1px solid #10283D;
   border-radius: 6px;
-  background: transparent;
-  color: #594638;
+  background: #10283D;
+  color: #FFFFFF;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
   cursor: pointer;
-  transition: 0.2s;
+  transition: 0.3s;
 }
 
 .bookings-back-button:hover {
-  background: #594638;
-  color: white;
+  background: #D8B477;
+  border-color: #D8B477;
+  color: #10283D;
 }
 
+/* RINGKASAN BOOKING */
 .bookings-summary {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -61,35 +68,37 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 24px;
-  border: 1px solid #e9e0d6;
-  border-radius: 10px;
-  background: #fffdfa;
+  padding: 25px;
+  border: 1px solid rgba(216, 180, 119, 0.35);
+  border-radius: 8px;
+  background: #FFFCF7;
+  box-shadow: 0 8px 25px rgba(16, 40, 61, 0.04);
 }
 
 .bookings-summary-card span {
-  color: #827466;
+  color: #766F67;
   font-size: 13px;
 }
 
 .bookings-summary-card strong {
-  color: #594638;
+  color: #10283D;
   font-family: "Playfair Display", serif;
   font-size: 32px;
   font-weight: 500;
 }
 
 .bookings-summary-card small {
-  color: #a59a8e;
+  color: #91877D;
   font-size: 12px;
 }
 
+/* KONTEN TABEL */
 .bookings-content {
   padding: 28px;
-  border: 1px solid #e9e0d6;
-  border-radius: 10px;
-  background: #fffdfa;
-  box-shadow: 0 8px 25px rgba(74, 56, 40, 0.04);
+  border: 1px solid rgba(216, 180, 119, 0.35);
+  border-radius: 8px;
+  background: #FFFCF7;
+  box-shadow: 0 8px 25px rgba(16, 40, 61, 0.05);
 }
 
 .bookings-content-heading {
@@ -102,6 +111,7 @@
 
 .bookings-content-heading h2 {
   margin: 0 0 7px;
+  color: #10283D;
   font-family: "Playfair Display", serif;
   font-size: 23px;
   font-weight: 500;
@@ -114,13 +124,14 @@
 .bookings-count {
   padding: 8px 13px;
   border-radius: 20px;
-  background: #f0e8de;
-  color: #745c46;
+  background: #F2E8D8;
+  color: #98713A;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
 
+/* TABEL */
 .bookings-table-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -135,8 +146,8 @@
 
 .bookings-table th {
   padding: 15px 13px;
-  background: #f5f0e9;
-  color: #786653;
+  background: #E9EEF2;
+  color: #10283D;
   font-size: 12px;
   font-weight: 700;
 }
@@ -151,38 +162,33 @@
 
 .bookings-table td {
   padding: 17px 13px;
-  border-bottom: 1px solid #eee8e0;
-  color: #65594e;
+  border-bottom: 1px solid #EAE5DC;
+  color: #655F58;
   font-size: 13px;
 }
 
 .bookings-table tbody tr:hover {
-  background: #faf7f2;
+  background: #F8F5EF;
+}
+
+.bookings-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .booking-customer {
-  color: #49382b !important;
+  color: #10283D !important;
   font-weight: 600;
 }
 
-.booking-status {
-  display: inline-block;
-  padding: 7px 11px;
-  border-radius: 20px;
-  background: #f8edd8;
-  color: #98713a;
-  font-size: 11px;
-  font-weight: 600;
-}
-
+/* PILIHAN STATUS */
 .booking-status-select {
   min-width: 175px;
   padding: 9px 12px;
-  border: 1px solid #e4d5c2;
+  border: 1px solid #D8B477;
   border-radius: 20px;
   outline: none;
-  background: #f8edd8;
-  color: #98713a;
+  background: #F8F0E2;
+  color: #98713A;
   font-family: "DM Sans", sans-serif;
   font-size: 11px;
   font-weight: 600;
@@ -191,27 +197,29 @@
 }
 
 .booking-status-select:hover {
-  border-color: #b99a76;
+  border-color: #B89559;
 }
 
 .booking-status-select:focus {
-  border-color: #98713a;
-  box-shadow: 0 0 0 3px rgba(152, 113, 58, 0.12);
+  border-color: #B89559;
+  box-shadow: 0 0 0 3px rgba(184, 149, 89, 0.15);
 }
 
 .booking-status-select option {
-  background: #fffdfa;
-  color: #594638;
+  background: #FFFCF7;
+  color: #10283D;
   font-weight: 500;
 }
 
+/* PESAN */
 .bookings-message {
   padding: 35px 10px;
-  color: #918579;
+  color: #91877D;
   text-align: center;
   font-size: 14px;
 }
 
+/* RESPONSIVE */
 @media (max-width: 768px) {
   .admin-bookings-page {
     padding: 28px 18px;
