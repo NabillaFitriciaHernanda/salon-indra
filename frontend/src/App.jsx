@@ -54,38 +54,7 @@ const serviceCategories = [
   }
 ]
 
-const galleryPhotos = [
-  {
-    image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800",
-    category: "HAIRCUT",
-    title: "Haircut Style"
-  },
-  {
-    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800",
-    category: "HAIR COLORING",
-    title: "Color Transformation"
-  },
-  {
-    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800",
-    category: "HAIR TREATMENT",
-    title: "Hair Care"
-  },
-  {
-    image: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=800",
-    category: "HAIRCUT",
-    title: "Modern Hair Style"
-  },
-  {
-    image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800",
-    category: "HAIR COLORING",
-    title: "Beautiful Hair Color"
-  },
-  {
-    image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800",
-    category: "HAIR TREATMENT",
-    title: "Hair Beauty"
-  }
-];
+
 
 function App() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -95,6 +64,7 @@ function App() {
   const [services, setServices] = useState([]);
   const [promosi, setPromosi] = useState([]);
   const [ulasan, setUlasan] = useState([]);
+  const [galleryPhotos, setGalleryPhotos] = useState([]);
   const [activeMenu, setActiveMenu] = useState("beranda");
 
   useEffect(() => {
@@ -152,6 +122,33 @@ useEffect(() => {
   };
 
   fetchUlasan();
+}, []);
+
+useEffect(() => {
+  const fetchGaleri = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/galeri");
+
+      if (!response.ok) {
+        throw new Error("Gagal mengambil data galeri");
+      }
+
+      const data = await response.json();
+
+      setGalleryPhotos(
+        data.map((item) => ({
+          image: `http://localhost:5000${item.url_gambar}`,
+          title: item.judul,
+          category: "GALERI INDR’A",
+          description: item.deskripsi
+        }))
+      );
+    } catch (error) {
+      console.error("Gagal mengambil galeri:", error);
+    }
+  };
+
+  fetchGaleri();
 }, []);
 
   useEffect(() => {
@@ -620,18 +617,22 @@ return (
       </button>
     </div>
 
-    <div className="gallery-mini-grid">
-      {galleryPhotos.slice(0, 4).map((photo, index) => (
-        <button
-          type="button"
-          className="gallery-mini-card"
-          key={index}
-          onClick={() => setSelectedPhoto(photo)}
-        >
-          <img src={photo.image} alt={photo.title} />
-        </button>
-      ))}
-        </div>
+   <div className="gallery-mini-grid">
+      {galleryPhotos.length > 0 ? (
+        galleryPhotos.slice(0, 4).map((photo, index) => (
+          <button
+            type="button"
+            className="gallery-mini-card"
+            key={index}
+            onClick={() => setSelectedPhoto(photo)}
+          >
+            <img src={photo.image} alt={photo.title} />
+          </button>
+        ))
+      ) : (
+        <p>Belum ada foto galeri.</p>
+      )}
+    </div>
   </div>
 
  {/* GALERI LENGKAP MODAL */}
@@ -660,37 +661,27 @@ return (
         </button>
       </div>
 
-      {[
-        { value: "HAIRCUT", label: "Potongan Rambut" },
-        { value: "HAIR COLORING", label: "Pewarnaan Rambut" },
-        { value: "HAIR TREATMENT", label: "Perawatan Rambut" }
-      ].map((category) => {
-        const photos = galleryPhotos.filter(
-          (photo) => photo.category === category.value
-        );
+      {galleryPhotos.length > 0 ? (
+        <div className="gallery-category">
+          <h3>Koleksi Foto INDR’A</h3>
 
-        if (photos.length === 0) return null;
-
-        return (
-          <div className="gallery-category" key={category.value}>
-            <h3>{category.label}</h3>
-
-            <div className="gallery-full-grid">
-              {photos.map((photo, index) => (
-                <button
-                  type="button"
-                  className="gallery-full-card"
-                  key={`${category.value}-${index}`}
-                  onClick={() => setSelectedPhoto(photo)}
-                >
-                  <img src={photo.image} alt={photo.title} />
-                  <span>{photo.title}</span>
-                </button>
-              ))}
-            </div>
+          <div className="gallery-full-grid">
+            {galleryPhotos.map((photo, index) => (
+              <button
+                type="button"
+                className="gallery-full-card"
+                key={index}
+                onClick={() => setSelectedPhoto(photo)}
+              >
+                <img src={photo.image} alt={photo.title} />
+                <span>{photo.title}</span>
+              </button>
+            ))}
           </div>
-        );
-      })}
+        </div>
+      ) : (
+        <p>Belum ada foto galeri.</p>
+      )}
     </div>
   </div>
 )}

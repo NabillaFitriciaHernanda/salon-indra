@@ -1,4 +1,7 @@
 const express = require("express");
+const multer = require("multer");
+const path = require("path");
+const fs = require("fs");
 const cors = require("cors");
 const pool = require("./db");
 const bcrypt = require("bcryptjs");
@@ -38,6 +41,41 @@ const verifikasiAdmin = (req, res, next) => {
 
 app.use(cors());
 app.use(express.json());
+
+// Konfigurasi penyimpanan gambar galeri
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, path.join(__dirname, "uploads"));
+    },
+    filename: (req, file, cb) => {
+        const namaFile = Date.now() + path.extname(file.originalname);
+        cb(null, namaFile);
+    }
+});
+
+// Validasi jenis file gambar
+const upload = multer({
+    storage: storage,
+    fileFilter: (req, file, cb) => {
+        const tipeGambar = /jpeg|jpg|png|webp/;
+        const ekstensi = tipeGambar.test(
+            path.extname(file.originalname).toLowerCase()
+        );
+        const mimeType = tipeGambar.test(file.mimetype);
+
+        if (ekstensi && mimeType) {
+            cb(null, true);
+        } else {
+            cb(new Error("Format gambar harus JPG, JPEG, PNG, atau WEBP."));
+        }
+    },
+    limits: {
+        fileSize: 5 * 1024 * 1024
+    }
+});
+
+// Menampilkan gambar dari folder uploads
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Halaman utama backend
 app.get("/", (req, res) => {
@@ -798,6 +836,190 @@ app.put("/api/admin/bookings/:id/status", verifikasiAdmin, async (req, res) => {
         console.error("Gagal mengubah status booking:", error.message);
         res.status(500).json({
             message: "Gagal mengubah status booking."
+        });
+    }
+});
+
+// ==========================================
+// API MANAJEMEN GALERI
+// ==========================================
+
+// Mengambil seluruh foto galeri (public)
+app.get("/api/galeri", async (req, res) => {
+    try {
+        const result = await pool.query(
+            "SELECT * FROM galeri ORDER BY id_galeri DESC"
+        );
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Gagal mengambil data galeri:", error.message);
+
+        res.status(500).json({
+            message: "Gagal mengambil data galeri."
+        });
+    }
+});
+
+// Mengambil seluruh foto galeri untuk admin
+app.get("/api/admin/galeri", verifikasiAdmin, async (req, res) => {
+    try {
+        const result = await pool.query(
+            "SELECT * FROM galeri ORDER BY id_galeri DESC"
+        );
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Gagal mengambil data galeri admin:", error.message);
+
+        res.status(500).json({
+            message: "Gagal mengambil data galeri."
+        });
+    }
+});
+
+// Menambahkan foto galeri
+app.post(
+    "/api/admin/galeri",
+    verifikasiAdmin,
+    upload.single("gambar"),
+    async (req, res) => {
+        try {
+            const { judul, deskripsi } = req.body;
+
+            if (!judul || !judul.trim() || !req.file) {
+                return res.status(400).json({
+                    message: "Judul dan foto galeri wajib diisi."
+                });
+            }
+
+            const url_gambar = `/uploads/${req.file.filename}`;
+
+            const result = await pool.query(
+                `INSERT INTO galeri (judul, deskripsi, url_gambar)
+                 VALUES ($1, $2, $3)
+                 RETURNING *`,
+                [judul.trim(), deskripsi || "", url_gambar]
+            );
+
+            res.status(201).json({
+                message: "Foto galeri berhasil ditambahkan.",
+                data: result.rows[0]
+            });
+        } catch (error) {
+            console.error("Gagal menambahkan galeri:", error.message);
+
+            res.status(500).json({
+                message: "Gagal menambahkan foto galeri."
+            });
+        }
+    }
+);
+
+// Mengubah data galeri
+app.put(
+    "/api/admin/galeri/:id",
+    verifikasiAdmin,
+    upload.single("gambar"),
+    async (req, res) => {
+        try {
+            const { id } = req.params;
+            const { judul, deskripsi } = req.body;
+
+            const dataLama = await pool.query(
+                "SELECT * FROM galeri WHERE id_galeri = $1",
+                [id]
+            );
+
+            if (dataLama.rowCount === 0) {
+                return res.status(404).json({
+                    message: "Data galeri tidak ditemukan."
+                });
+            }
+
+            const url_gambar = req.file
+                ? `/uploads/${req.file.filename}`
+                : dataLama.rows[0].url_gambar;
+
+            const result = await pool.query(
+                `UPDATE galeri
+                 SET judul = $1,
+                     deskripsi = $2,
+                     url_gambar = $3
+                 WHERE id_galeri = $4
+                 RETURNING *`,
+                [
+                    judul?.trim() || dataLama.rows[0].judul,
+                    deskripsi ?? dataLama.rows[0].deskripsi,
+                    url_gambar,
+                    id
+                ]
+            );
+
+            // Menghapus foto lama jika diganti dengan foto baru
+            if (req.file) {
+                const fotoLama = dataLama.rows[0].url_gambar;
+
+                if (fotoLama?.startsWith("/uploads/")) {
+                    const lokasiFotoLama = path.join(
+                        __dirname,
+                        fotoLama.slice(1)
+                    );
+
+                    if (fs.existsSync(lokasiFotoLama)) {
+                        fs.unlinkSync(lokasiFotoLama);
+                    }
+                }
+            }
+
+            res.json({
+                message: "Data galeri berhasil diperbarui.",
+                data: result.rows[0]
+            });
+        } catch (error) {
+            console.error("Gagal memperbarui galeri:", error.message);
+
+            res.status(500).json({
+                message: "Gagal memperbarui data galeri."
+            });
+        }
+    }
+);
+
+// Menghapus foto galeri
+app.delete("/api/admin/galeri/:id", verifikasiAdmin, async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const result = await pool.query(
+            "DELETE FROM galeri WHERE id_galeri = $1 RETURNING *",
+            [id]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                message: "Data galeri tidak ditemukan."
+            });
+        }
+
+        const foto = result.rows[0].url_gambar;
+
+        if (foto?.startsWith("/uploads/")) {
+            const lokasiFoto = path.join(__dirname, foto.slice(1));
+
+            if (fs.existsSync(lokasiFoto)) {
+                fs.unlinkSync(lokasiFoto);
+            }
+        }
+
+        res.json({
+            message: "Foto galeri berhasil dihapus."
+        });
+    } catch (error) {
+        console.error("Gagal menghapus galeri:", error.message);
+
+        res.status(500).json({
+            message: "Gagal menghapus foto galeri."
         });
     }
 });

@@ -1,0 +1,296 @@
+
+.admin-gallery-page {
+  min-height: 100vh;
+  background: #F4F6F8;
+  padding: 40px 6%;
+  font-family: "DM Sans", sans-serif;
+  color: #10283D;
+}
+
+.admin-gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.gallery-eyebrow {
+  color: #B89559;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.admin-gallery-header h1 {
+  margin: 10px 0;
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  color: #10283D;
+}
+
+.admin-gallery-header p {
+  color: #77838D;
+  font-size: 14px;
+}
+
+.btn-back-gallery {
+  text-decoration: none;
+  color: #10283D;
+  background: #FFFFFF;
+  border: 1px solid #D8DEE4;
+  padding: 12px 18px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-back-gallery:hover {
+  background: #10283D;
+  color: #FFFFFF;
+}
+
+.gallery-container {
+  background: #FFFFFF;
+  border: 1px solid #E2E7EB;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 5px 20px rgba(16, 40, 61, 0.04);
+}
+
+.gallery-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.gallery-toolbar h2 {
+  margin: 0 0 6px;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+}
+
+.gallery-toolbar p {
+  margin: 0;
+  color: #89949D;
+  font-size: 13px;
+}
+
+.btn-add-gallery,
+.btn-save-gallery {
+  border: none;
+  background: #10283D;
+  color: #FFFFFF;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-add-gallery:hover,
+.btn-save-gallery:hover {
+  background: #B89559;
+  color: #10283D;
+}
+
+.gallery-form {
+  background: #F8FAFB;
+  border: 1px solid #E0E6EB;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.gallery-form h2 {
+  margin: 0 0 5px;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+}
+
+.gallery-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: #263D50;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gallery-form input,
+.gallery-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #AEB8C1;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #10283D;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.gallery-form input:focus,
+.gallery-form textarea:focus {
+  border-color: #10283D;
+  box-shadow: 0 0 0 3px rgba(16, 40, 61, 0.08);
+}
+
+.gallery-form input[type="file"] {
+  cursor: pointer;
+}
+
+.gallery-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.gallery-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gallery-preview img {
+  width: 220px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #D8DEE4;
+}
+
+.gallery-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.btn-close-gallery {
+  padding: 12px 20px;
+  border: 1px solid #C8D0D7;
+  background: #FFFFFF;
+  color: #435464;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-close-gallery:hover {
+  background: #E9EEF2;
+}
+
+.gallery-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.gallery-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.gallery-table th {
+  background: #10283D;
+  color: #FFFFFF;
+  padding: 15px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gallery-table td {
+  padding: 14px 15px;
+  border-bottom: 1px solid #E8EDF0;
+  color: #435464;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.gallery-table tbody tr:hover {
+  background: #F8FAFB;
+}
+
+.gallery-table-image {
+  width: 85px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #E0E6EB;
+}
+
+.btn-edit-gallery,
+.btn-delete-gallery {
+  padding: 8px 13px;
+  border: none;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 6px;
+  transition: 0.3s;
+}
+
+.btn-edit-gallery {
+  background: #E9EEF2;
+  color: #10283D;
+}
+
+.btn-edit-gallery:hover {
+  background: #D8DEE4;
+}
+
+.btn-delete-gallery {
+  background: #FCEAEA;
+  color: #B83232;
+}
+
+.btn-delete-gallery:hover {
+  background: #F5D1D1;
+}
+
+@media (max-width: 768px) {
+  .admin-gallery-page {
+    padding: 25px 5%;
+  }
+
+  .admin-gallery-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-gallery-header h1 {
+    font-size: 28px;
+  }
+
+  .gallery-container {
+    padding: 18px;
+  }
+
+  .gallery-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gallery-form {
+    padding: 18px;
+  }
+
+  .gallery-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .gallery-form-actions button {
+    width: 100%;
+  }
+}

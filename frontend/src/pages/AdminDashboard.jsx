@@ -116,7 +116,7 @@ useEffect(() => {
 
           <p className="admin-menu-label">KONTEN WEBSITE</p>
 
-          <a href="#galeri">Galeri</a>
+          <Link to="/admin/galeri">Galeri</Link>
           <a href="#artikel">Artikel</a>
           <a href="#faq">FAQ</a>
           <a href="#ulasan">Ulasan</a>
