@@ -1,0 +1,237 @@
+
+/* HALAMAN UTAMA */
+.admin-reviews-page {
+  min-height: 100vh;
+  padding: 45px 5%;
+  background: #F7F1E8;
+  color: #10283D;
+  font-family: "DM Sans", sans-serif;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+.reviews-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 35px;
+}
+
+.reviews-eyebrow {
+  color: #B89559;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.reviews-header h1 {
+  margin: 10px 0;
+  color: #10283D;
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.reviews-header p,
+.reviews-content-heading p {
+  color: #766F67;
+  font-size: 14px;
+}
+
+/* TOMBOL KEMBALI */
+.reviews-back-button {
+  padding: 12px 18px;
+  border: 1px solid #10283D;
+  border-radius: 6px;
+  background: #10283D;
+  color: #FFFFFF;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
+.reviews-back-button:hover {
+  background: #D8B477;
+  border-color: #D8B477;
+  color: #10283D;
+}
+
+/* RINGKASAN */
+.reviews-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.reviews-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 25px;
+  border: 1px solid rgba(216, 180, 119, 0.35);
+  border-radius: 8px;
+  background: #FFFCF7;
+  box-shadow: 0 8px 25px rgba(16, 40, 61, 0.04);
+}
+
+.reviews-summary-card span {
+  color: #766F67;
+  font-size: 13px;
+}
+
+.reviews-summary-card strong {
+  color: #10283D;
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.reviews-summary-card small {
+  color: #91877D;
+  font-size: 12px;
+}
+
+/* KONTEN TABEL */
+.reviews-content {
+  padding: 28px;
+  border: 1px solid rgba(216, 180, 119, 0.35);
+  border-radius: 8px;
+  background: #FFFCF7;
+  box-shadow: 0 8px 25px rgba(16, 40, 61, 0.05);
+}
+
+.reviews-content-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.reviews-content-heading h2 {
+  margin: 0 0 7px;
+  color: #10283D;
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.reviews-content-heading p {
+  margin: 0;
+}
+
+.reviews-count {
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: #F2E8D8;
+  color: #98713A;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* TABEL */
+.reviews-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.reviews-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.reviews-table th {
+  padding: 15px 13px;
+  background: #E9EEF2;
+  color: #10283D;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.reviews-table th:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.reviews-table th:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.reviews-table td {
+  padding: 17px 13px;
+  border-bottom: 1px solid #EAE5DC;
+  color: #655F58;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.reviews-table tbody tr:hover {
+  background: #F8F5EF;
+}
+
+.reviews-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.review-customer {
+  color: #10283D !important;
+  font-weight: 600;
+}
+
+.review-rating {
+  color: #B89559 !important;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.review-comment {
+  max-width: 400px;
+  line-height: 1.7;
+}
+
+.review-date {
+  white-space: nowrap;
+}
+
+/* PESAN */
+.reviews-message {
+  padding: 35px 10px;
+  color: #91877D;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .admin-reviews-page {
+    padding: 28px 18px;
+  }
+
+  .reviews-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .reviews-header h1 {
+    font-size: 29px;
+  }
+
+  .reviews-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews-content {
+    padding: 18px;
+  }
+
+  .reviews-content-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

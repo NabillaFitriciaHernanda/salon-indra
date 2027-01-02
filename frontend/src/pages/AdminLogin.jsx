@@ -51,7 +51,7 @@ function AdminLogin() {
     <div className="admin-login-page">
       <div className="admin-login-card">
         <h1>INDR’A</h1>
-        <p className="admin-login-subtitle">BEAUTY STUDIO</p>
+        <p className="admin-login-subtitle">Hair STUDIO</p>
 
         <h2>Admin Login</h2>
         <p className="admin-login-description">

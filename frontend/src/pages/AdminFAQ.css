@@ -1,0 +1,348 @@
+
+/* ================================
+   ADMIN FAQ
+================================ */
+
+.admin-faq-page {
+    min-height: 100vh;
+    padding: 45px 5%;
+    background: #F7F1E8;
+    color: #10283D;
+    font-family: "DM Sans", sans-serif;
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+.admin-faq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 35px;
+}
+
+.admin-faq-brand {
+    margin: 0;
+    color: #B89559;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.admin-faq-header h1 {
+    margin: 10px 0;
+    color: #10283D;
+    font-family: "Playfair Display", serif;
+    font-size: 36px;
+    font-weight: 500;
+}
+
+.admin-faq-header p:not(.admin-faq-brand) {
+    margin: 0;
+    color: #766F67;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* BACK BUTTON */
+
+.faq-back-button {
+    padding: 12px 18px;
+    border: 1px solid #B89559;
+    border-radius: 7px;
+    background: #10283D;
+    color: #FFFFFF;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.faq-back-button:hover {
+    background: #D8B477;
+    border-color: #D8B477;
+    color: #10283D;
+}
+
+/* MAIN CARD */
+
+.admin-faq-content {
+    padding: 26px;
+    background: #FFFCF7;
+    border: 1px solid rgba(184, 149, 89, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(16, 40, 61, 0.06);
+    overflow-x: auto;
+}
+
+/* CONTENT HEADER */
+
+.faq-content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.faq-content-header h2 {
+    margin: 0 0 7px;
+    color: #10283D;
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.faq-content-header p {
+    margin: 0;
+    color: #766F67;
+    font-size: 13px;
+}
+
+/* ADD BUTTON */
+
+.faq-add-button,
+.faq-save-button {
+    padding: 12px 20px;
+    background: #10283D;
+    color: #FFFFFF;
+    border: 1px solid #10283D;
+    border-radius: 7px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.faq-add-button:hover,
+.faq-save-button:hover {
+    background: #D8B477;
+    border-color: #D8B477;
+    color: #10283D;
+}
+
+/* FAQ TABLE */
+
+.faq-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.faq-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.faq-table th {
+    padding: 16px;
+    background: #E9EEF2;
+    color: #10283D;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.faq-table td {
+    padding: 16px;
+    border-bottom: 1px solid #EAE3D9;
+    color: #35495A;
+    font-size: 14px;
+    vertical-align: middle;
+    line-height: 1.6;
+}
+
+.faq-table td:last-child,
+.faq-table th:last-child {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.faq-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.faq-table tbody tr:hover {
+    background: #F8F5EF;
+}
+
+.faq-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* TABLE ACTION BUTTONS */
+
+.faq-action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.faq-edit-button,
+.faq-delete-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.faq-edit-button {
+    background: #F3E9D5;
+    color: #806333;
+}
+
+.faq-edit-button:hover {
+    background: #D8B477;
+    color: #10283D;
+}
+
+.faq-delete-button {
+    background: #F8E8E5;
+    color: #A34E43;
+}
+
+.faq-delete-button:hover {
+    background: #A34E43;
+    color: #FFFFFF;
+}
+
+/* FAQ FORM */
+
+.faq-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 22px;
+    background: #F8F5EF;
+    border: 1px solid #EAE3D9;
+    border-radius: 8px;
+}
+
+.faq-form h3 {
+    margin: 0 0 8px;
+    color: #10283D;
+    font-family: "Playfair Display", serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.faq-form label {
+    color: #10283D;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.faq-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #D9DDE0;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #10283D;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+    resize: vertical;
+    transition: 0.2s ease;
+}
+
+.faq-form textarea:focus {
+    border-color: #B89559;
+    box-shadow: 0 0 0 3px rgba(184, 149, 89, 0.12);
+}
+
+.faq-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.faq-cancel-button {
+    padding: 10px 20px;
+    background: #E9EEF2;
+    color: #10283D;
+    border: 1px solid #D4DDE4;
+    border-radius: 7px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.faq-cancel-button:hover {
+    background: #D8B477;
+    border-color: #D8B477;
+    color: #10283D;
+}
+
+/* MESSAGE */
+
+.faq-message {
+    padding: 25px;
+    color: #766F67;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .admin-faq-page {
+        padding: 28px 18px;
+    }
+
+    .admin-faq-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-faq-header h1 {
+        font-size: 29px;
+    }
+
+    .admin-faq-content {
+        padding: 18px;
+    }
+
+    .faq-table {
+        min-width: 700px;
+    }
+
+    .faq-content-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-faq-page {
+        padding: 24px 14px;
+    }
+
+    .admin-faq-header h1 {
+        font-size: 26px;
+    }
+
+    .admin-faq-content {
+        padding: 14px;
+    }
+
+    .faq-back-button {
+        width: 100%;
+        text-align: center;
+    }
+}

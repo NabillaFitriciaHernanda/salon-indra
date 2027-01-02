@@ -75,7 +75,7 @@ function AdminBookings() {
     <div className="admin-bookings-page">
       <header className="bookings-header">
         <div>
-          <span className="bookings-eyebrow">INDR’A BEAUTY STUDIO</span>
+          <span className="bookings-eyebrow">INDR’A Hair STUDIO</span>
           <h1>Pengelolaan Booking</h1>
           <p>Kelola dan pantau seluruh jadwal kunjungan pelanggan.</p>
         </div>
@@ -133,6 +133,7 @@ function AdminBookings() {
                   <th>Waktu</th>
                   <th>Kode Promo</th>
                   <th>Status</th>
+                  <th>Aksi</th>
                 </tr>
               </thead>
 
@@ -171,16 +172,42 @@ function AdminBookings() {
                             }
                         >
                             <option value="Menunggu Konfirmasi">
-                            Menunggu Konfirmasi
+                                Menunggu Konfirmasi
                             </option>
                             <option value="Dikonfirmasi">
-                            Dikonfirmasi
+                                Dikonfirmasi
                             </option>
                             <option value="Ditolak">
-                            Ditolak
+                                Ditolak
                             </option>
-                        </select>
+                            <option value="Selesai">
+                                Selesai
+                            </option>
+                            </select>
                         </td>
+                        <td>
+                        {booking.status_booking === "Selesai" && booking.token_ulasan && (
+                          <button
+                            className="booking-review-button"
+                            onClick={() => {
+                              const nomorWA = booking.no_whatsapp
+                                .replace(/\D/g, "")
+                                .replace(/^0/, "62");
+
+                              const linkUlasan = `${window.location.origin}/ulasan/${booking.token_ulasan}`;
+
+                              const pesan = `Halo, Kak ${booking.nama_pelanggan}! Terima kasih telah menggunakan layanan INDR’A Hair Studio. Kami ingin mendengar pengalaman Kakak. Silakan berikan ulasan melalui tautan berikut: ${linkUlasan}`;
+
+                              window.open(
+                                `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`,
+                                "_blank"
+                              );
+                            }}
+                          >
+                            Kirim Link Ulasan
+                          </button>
+                        )}
+                      </td>
                     </tr>
                 ))}
               </tbody>

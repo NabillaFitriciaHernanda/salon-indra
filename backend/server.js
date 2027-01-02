@@ -162,6 +162,124 @@ app.get("/api/ulasan", async (req, res) => {
     }
 });
 
+// Mengambil data booking berdasarkan token ulasan
+app.get("/api/ulasan/:token", async (req, res) => {
+    try {
+        const { token } = req.params;
+
+        const result = await pool.query(
+            `SELECT id_booking, nama_pelanggan, status_booking
+             FROM booking
+             WHERE token_ulasan = $1`,
+            [token]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Tautan ulasan tidak valid."
+            });
+        }
+
+        const booking = result.rows[0];
+
+        if (booking.status_booking !== "Selesai") {
+            return res.status(403).json({
+                message: "Ulasan hanya dapat diberikan setelah layanan selesai."
+            });
+        }
+
+        res.json(booking);
+    } catch (error) {
+        console.error("Gagal mengambil booking untuk ulasan:", error);
+        res.status(500).json({
+            message: "Gagal mengambil data booking."
+        });
+    }
+});
+
+// Menyimpan ulasan pelanggan berdasarkan token booking
+app.post("/api/ulasan/:token", async (req, res) => {
+    try {
+        const { token } = req.params;
+        const { rating, komentar } = req.body;
+
+        if (
+            !Number.isInteger(Number(rating)) ||
+            Number(rating) < 1 ||
+            Number(rating) > 5 ||
+            !komentar ||
+            !komentar.trim()
+        ) {
+            return res.status(400).json({
+                message: "Rating 1–5 dan komentar wajib diisi."
+            });
+        }
+
+        const bookingResult = await pool.query(
+            `SELECT id_booking, nama_pelanggan, status_booking
+             FROM booking
+             WHERE token_ulasan = $1`,
+            [token]
+        );
+
+        if (bookingResult.rowCount === 0) {
+            return res.status(404).json({
+                message: "Tautan ulasan tidak valid."
+            });
+        }
+
+        const booking = bookingResult.rows[0];
+
+        if (booking.status_booking !== "Selesai") {
+            return res.status(403).json({
+                message: "Ulasan hanya dapat diberikan setelah layanan selesai."
+            });
+        }
+
+        const ulasanLama = await pool.query(
+            "SELECT id_ulasan FROM ulasan WHERE id_booking = $1",
+            [booking.id_booking]
+        );
+
+        if (ulasanLama.rowCount > 0) {
+            return res.status(409).json({
+                message: "Booking ini sudah memiliki ulasan."
+            });
+        }
+
+        const result = await pool.query(
+            `INSERT INTO ulasan
+             (id_booking, nama_pengulas, rating, komentar, tanggal_ulasan)
+             VALUES ($1, $2, $3, $4, CURRENT_DATE)
+             RETURNING *`,
+            [
+                booking.id_booking,
+                booking.nama_pelanggan,
+                Number(rating),
+                komentar.trim()
+            ]
+        );
+
+        res.status(201).json({
+            message: "Terima kasih! Ulasan berhasil dikirim.",
+            data: result.rows[0]
+        });
+
+    } catch (error) {
+        if (error.code === "23505") {
+            return res.status(409).json({
+                message: "Booking ini sudah memiliki ulasan."
+            });
+        }
+
+        console.error("Gagal menyimpan ulasan:", error.message);
+
+        res.status(500).json({
+            message: "Gagal menyimpan ulasan."
+        });
+    }
+});
+
 // Mengambil seluruh data layanan untuk admin
 app.get("/api/admin/layanan", verifikasiAdmin, async (req, res) => {
     try {
@@ -765,6 +883,7 @@ app.get("/api/admin/dashboard-stats", verifikasiAdmin, async (req, res) => {
     }
 });
 
+
 // Mengambil seluruh data booking untuk admin
 app.get("/api/admin/bookings", verifikasiAdmin, async (req, res) => {
     try {
@@ -773,6 +892,7 @@ app.get("/api/admin/bookings", verifikasiAdmin, async (req, res) => {
                 b.id_booking,
                 b.nama_pelanggan,
                 b.no_whatsapp,
+                b.token_ulasan,
                 l.nama_layanan,
                 b.tanggal_booking,
                 b.waktu_booking,
@@ -794,17 +914,17 @@ app.get("/api/admin/bookings", verifikasiAdmin, async (req, res) => {
     }
 });
 
-
  // Mengubah status booking oleh admin
 app.put("/api/admin/bookings/:id/status", verifikasiAdmin, async (req, res) => {
     try {
         const { id } = req.params;
         const { status_booking } = req.body;
 
-        const daftarStatus = [
+       const daftarStatus = [
             "Menunggu Konfirmasi",
             "Dikonfirmasi",
-            "Ditolak"
+            "Ditolak",
+            "Selesai"
         ];
 
         if (!daftarStatus.includes(status_booking)) {
@@ -1020,6 +1140,313 @@ app.delete("/api/admin/galeri/:id", verifikasiAdmin, async (req, res) => {
 
         res.status(500).json({
             message: "Gagal menghapus foto galeri."
+        });
+    }
+});
+
+// Mengambil artikel yang sudah dipublikasikan untuk halaman publik
+app.get("/api/artikel", async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT * FROM artikel
+             WHERE status = 'Terbit'
+             ORDER BY tanggal_publikasi DESC, id_artikel DESC`
+        );
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Gagal mengambil artikel:", error.message);
+        res.status(500).json({
+            message: "Gagal mengambil data artikel."
+        });
+    }
+});
+
+// Mengambil seluruh artikel untuk dashboard admin
+app.get("/api/admin/artikel", verifikasiAdmin, async (req, res) => {
+    try {
+        const result = await pool.query(
+            "SELECT * FROM artikel ORDER BY id_artikel DESC"
+        );
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Gagal mengambil artikel admin:", error.message);
+        res.status(500).json({
+            message: "Gagal mengambil data artikel."
+        });
+    }
+});
+
+// Upload gambar untuk isi artikel
+app.post(
+    "/api/admin/artikel/upload-gambar",
+    verifikasiAdmin,
+    upload.single("gambar_artikel"),
+    (req, res) => {
+        try {
+            if (!req.file) {
+                return res.status(400).json({
+                    message: "Gambar belum dipilih."
+                });
+            }
+
+            res.status(200).json({
+                message: "Gambar berhasil diunggah.",
+                url: `http://localhost:5000/uploads/${req.file.filename}`
+            });
+        } catch (error) {
+            console.error("Gagal upload gambar artikel:", error.message);
+
+            res.status(500).json({
+                message: "Gagal mengunggah gambar artikel."
+            });
+        }
+    }
+);
+
+// Menambahkan artikel baru
+app.post("/api/admin/artikel", verifikasiAdmin, async (req, res) => {
+    try {
+        const { judul, isi_artikel, tanggal_publikasi, status } = req.body;
+
+        if (!judul || !isi_artikel || !status) {
+            return res.status(400).json({
+                message: "Judul, isi artikel, dan status wajib diisi."
+            });
+        }
+
+        const result = await pool.query(
+            `INSERT INTO artikel
+             (judul, isi_artikel, tanggal_publikasi, status)
+             VALUES ($1, $2, $3, $4)
+             RETURNING *`,
+            [
+                judul,
+                isi_artikel,
+                tanggal_publikasi || null,
+                status
+            ]
+        );
+
+        res.status(201).json({
+            message: "Artikel berhasil ditambahkan.",
+            data: result.rows[0]
+        });
+    } catch (error) {
+        console.error("Gagal menambahkan artikel:", error.message);
+
+        res.status(500).json({
+            message: "Gagal menambahkan artikel."
+        });
+    }
+});
+
+// Mengubah artikel
+app.put("/api/admin/artikel/:id", verifikasiAdmin, async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { judul, isi_artikel, tanggal_publikasi, status } = req.body;
+
+        if (!judul || !isi_artikel || !status) {
+            return res.status(400).json({
+                message: "Judul, isi artikel, dan status wajib diisi."
+            });
+        }
+
+        const result = await pool.query(
+            `UPDATE artikel
+             SET judul = $1,
+                 isi_artikel = $2,
+                 tanggal_publikasi = $3,
+                 status = $4
+             WHERE id_artikel = $5
+             RETURNING *`,
+            [
+                judul,
+                isi_artikel,
+                tanggal_publikasi || null,
+                status,
+                id
+            ]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                message: "Artikel tidak ditemukan."
+            });
+        }
+
+        res.json({
+            message: "Artikel berhasil diperbarui.",
+            data: result.rows[0]
+        });
+    } catch (error) {
+        console.error("Gagal memperbarui artikel:", error.message);
+
+        res.status(500).json({
+            message: "Gagal memperbarui artikel."
+        });
+    }
+});
+
+// Menghapus artikel
+app.delete("/api/admin/artikel/:id", verifikasiAdmin, async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const result = await pool.query(
+            "DELETE FROM artikel WHERE id_artikel = $1 RETURNING *",
+            [id]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                message: "Artikel tidak ditemukan."
+            });
+        }
+
+        res.json({
+            message: "Artikel berhasil dihapus."
+        });
+    } catch (error) {
+        console.error("Gagal menghapus artikel:", error.message);
+
+        res.status(500).json({
+            message: "Gagal menghapus artikel."
+        });
+    }
+});
+
+// Mengambil seluruh FAQ untuk halaman publik
+app.get("/api/faq", async (req, res) => {
+    try {
+        const result = await pool.query(
+            "SELECT * FROM faq ORDER BY id_faq ASC"
+        );
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Gagal mengambil FAQ:", error.message);
+
+        res.status(500).json({
+            message: "Gagal mengambil data FAQ."
+        });
+    }
+});
+
+// Mengambil seluruh FAQ untuk dashboard admin
+app.get("/api/admin/faq", verifikasiAdmin, async (req, res) => {
+    try {
+        const result = await pool.query(
+            "SELECT * FROM faq ORDER BY id_faq ASC"
+        );
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Gagal mengambil FAQ admin:", error.message);
+
+        res.status(500).json({
+            message: "Gagal mengambil data FAQ."
+        });
+    }
+});
+
+// Menambahkan FAQ baru
+app.post("/api/admin/faq", verifikasiAdmin, async (req, res) => {
+    try {
+        const { pertanyaan, jawaban } = req.body;
+
+        if (!pertanyaan || !jawaban) {
+            return res.status(400).json({
+                message: "Pertanyaan dan jawaban wajib diisi."
+            });
+        }
+
+        const result = await pool.query(
+            `INSERT INTO faq (pertanyaan, jawaban)
+             VALUES ($1, $2)
+             RETURNING *`,
+            [pertanyaan, jawaban]
+        );
+
+        res.status(201).json({
+            message: "FAQ berhasil ditambahkan.",
+            data: result.rows[0]
+        });
+    } catch (error) {
+        console.error("Gagal menambahkan FAQ:", error.message);
+
+        res.status(500).json({
+            message: "Gagal menambahkan FAQ."
+        });
+    }
+});
+
+// Mengubah FAQ
+app.put("/api/admin/faq/:id", verifikasiAdmin, async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { pertanyaan, jawaban } = req.body;
+
+        if (!pertanyaan || !jawaban) {
+            return res.status(400).json({
+                message: "Pertanyaan dan jawaban wajib diisi."
+            });
+        }
+
+        const result = await pool.query(
+            `UPDATE faq
+             SET pertanyaan = $1,
+                 jawaban = $2
+             WHERE id_faq = $3
+             RETURNING *`,
+            [pertanyaan, jawaban, id]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                message: "FAQ tidak ditemukan."
+            });
+        }
+
+        res.json({
+            message: "FAQ berhasil diperbarui.",
+            data: result.rows[0]
+        });
+    } catch (error) {
+        console.error("Gagal memperbarui FAQ:", error.message);
+
+        res.status(500).json({
+            message: "Gagal memperbarui FAQ."
+        });
+    }
+});
+
+// Menghapus FAQ
+app.delete("/api/admin/faq/:id", verifikasiAdmin, async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const result = await pool.query(
+            "DELETE FROM faq WHERE id_faq = $1 RETURNING *",
+            [id]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                message: "FAQ tidak ditemukan."
+            });
+        }
+
+        res.json({
+            message: "FAQ berhasil dihapus."
+        });
+    } catch (error) {
+        console.error("Gagal menghapus FAQ:", error.message);
+
+        res.status(500).json({
+            message: "Gagal menghapus FAQ."
         });
     }
 });

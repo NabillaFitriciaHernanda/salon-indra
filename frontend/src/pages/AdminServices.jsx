@@ -153,7 +153,7 @@ const hapusLayanan = async (id) => {
     <div className="admin-services-page">
       <header className="admin-services-header">
         <div>
-          <span className="services-eyebrow">INDR’A BEAUTY STUDIO</span>
+          <span className="services-eyebrow">INDR’A Hair STUDIO</span>
           <h1>Pengelolaan Layanan</h1>
           <p>Kelola daftar layanan dan harga Salon INDR’A.</p>
         </div>

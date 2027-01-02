@@ -75,13 +75,13 @@ function Booking() {
   <div className="booking-info-content">
     <div className="booking-brand">
       <img src="/iconsalon.png" alt="Logo INDR’A" />
-      <span>INDR’A BEAUTY STUDIO</span>
+      <span>INDR’A Hair STUDIO</span>
     </div>
 
     <span className="section-label">WELCOME TO INDR’A</span>
 
     <h1>
-      Your Beauty,
+      Your Hair,
       <br />
       <span>Your Moment.</span>
     </h1>
@@ -89,7 +89,7 @@ function Booking() {
     <p className="booking-description">
       Luangkan waktu untuk merawat dan memanjakan rambutmu.
       Nikmati pengalaman perawatan rambut profesional
-      bersama INDR’A Beauty Studio.
+      bersama INDR’A Hair Studio.
     </p>
 
     <div className="booking-info-divider"></div>

@@ -159,7 +159,7 @@ const simpanPromosi = async (e) => {
     <header className="admin-promotions-header">
       <div>
         <span className="promotions-eyebrow">
-          INDR’A BEAUTY STUDIO
+          INDR’A Hair STUDIO
         </span>
         <h1>Pengelolaan Promosi</h1>
         <p>Kelola kode promo dan penawaran Salon INDR’A.</p>

@@ -181,7 +181,7 @@ function AdminGallery() {
       <header className="admin-gallery-header">
         <div>
           <span className="gallery-eyebrow">
-            INDR’A BEAUTY STUDIO
+            INDR’A Hair STUDIO
           </span>
 
           <h1>Pengelolaan Galeri</h1>

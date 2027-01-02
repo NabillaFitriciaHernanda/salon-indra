@@ -1,0 +1,146 @@
+
+/* HALAMAN ULASAN */
+.review-form-page {
+  min-height: 100vh;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: #F7F1E8;
+  color: #10283D;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* KARTU FORMULIR */
+.review-form-page > h1,
+.review-form-page > p,
+.review-form-page > form {
+  width: 100%;
+  max-width: 560px;
+  box-sizing: border-box;
+}
+
+.review-form-page > h1 {
+  margin: 0;
+  padding: 32px 35px 10px;
+  border: 1px solid rgba(216, 180, 119, 0.35);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  background: #FFFCF7;
+  color: #10283D;
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.review-form-page > p {
+  margin: 0;
+  padding: 8px 35px;
+  border-left: 1px solid rgba(216, 180, 119, 0.35);
+  border-right: 1px solid rgba(216, 180, 119, 0.35);
+  background: #FFFCF7;
+  color: #766F67;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.review-form-page > form {
+  padding: 25px 35px 35px;
+  border: 1px solid rgba(216, 180, 119, 0.35);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  background: #FFFCF7;
+  box-shadow: 0 12px 35px rgba(16, 40, 61, 0.07);
+}
+
+/* LABEL */
+.review-form-page label {
+  display: block;
+  margin: 18px 0 10px;
+  color: #10283D;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* RATING */
+.review-form-page form > div {
+  display: flex;
+  gap: 5px;
+}
+
+.review-form-page form > div button {
+  padding: 0 3px;
+  transition: transform 0.2s;
+}
+
+.review-form-page form > div button:hover {
+  transform: scale(1.15);
+}
+
+/* KOMENTAR */
+.review-form-page textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 14px;
+  box-sizing: border-box;
+  border: 1px solid #D9D4CB;
+  border-radius: 6px;
+  outline: none;
+  background: #FFFFFF;
+  color: #10283D;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  resize: vertical;
+  transition: 0.3s;
+}
+
+.review-form-page textarea:focus {
+  border-color: #B89559;
+  box-shadow: 0 0 0 3px rgba(184, 149, 89, 0.12);
+}
+
+/* TOMBOL KIRIM */
+.review-form-page form > button[type="submit"] {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  border: 1px solid #10283D;
+  border-radius: 6px;
+  background: #10283D;
+  color: #FFFFFF;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.review-form-page form > button[type="submit"]:hover {
+  border-color: #D8B477;
+  background: #D8B477;
+  color: #10283D;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .review-form-page {
+    padding: 30px 16px;
+  }
+
+  .review-form-page > h1 {
+    padding: 25px 20px 10px;
+    font-size: 27px;
+  }
+
+  .review-form-page > p {
+    padding: 8px 20px;
+  }
+
+  .review-form-page > form {
+    padding: 20px;
+  }
+}

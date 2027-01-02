@@ -103,7 +103,7 @@ useEffect(() => {
       <aside className="admin-sidebar">
         <div className="admin-brand">
           <h2>INDR’A</h2>
-          <p>BEAUTY STUDIO</p>
+          <p>Hair STUDIO</p>
         </div>
 
         <div className="admin-menu">
@@ -117,9 +117,9 @@ useEffect(() => {
           <p className="admin-menu-label">KONTEN WEBSITE</p>
 
           <Link to="/admin/galeri">Galeri</Link>
-          <a href="#artikel">Artikel</a>
-          <a href="#faq">FAQ</a>
-          <a href="#ulasan">Ulasan</a>
+          <Link to="/admin/artikel">Artikel</Link>
+          <Link to="/admin/faq">FAQ</Link>
+          <Link to="/admin/ulasan">Ulasan</Link>
 
           <p className="admin-menu-label">LAINNYA</p>
 

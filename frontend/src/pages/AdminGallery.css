@@ -1,8 +1,8 @@
 
 .admin-gallery-page {
   min-height: 100vh;
-  background: #F4F6F8;
-  padding: 40px 6%;
+  background: #F7F1E8;
+  padding: 45px 5%;
   font-family: "DM Sans", sans-serif;
   color: #10283D;
 }
@@ -25,20 +25,21 @@
 .admin-gallery-header h1 {
   margin: 10px 0;
   font-family: "Playfair Display", serif;
-  font-size: 34px;
+  font-size: 36px;
+  font-weight: 500;
   color: #10283D;
 }
 
 .admin-gallery-header p {
-  color: #77838D;
+  color: #82796F;
   font-size: 14px;
 }
 
 .btn-back-gallery {
   text-decoration: none;
-  color: #10283D;
-  background: #FFFFFF;
-  border: 1px solid #D8DEE4;
+  color: #FFFFFF;
+  background: #10283D;
+  border: 1px solid #10283D;
   padding: 12px 18px;
   border-radius: 7px;
   font-size: 13px;
@@ -47,13 +48,14 @@
 }
 
 .btn-back-gallery:hover {
-  background: #10283D;
-  color: #FFFFFF;
+  background: #B89559;
+  border-color: #B89559;
+  color: #10283D;
 }
 
 .gallery-container {
-  background: #FFFFFF;
-  border: 1px solid #E2E7EB;
+  background: #FFFCF7;
+  border: 1px solid #E9DFD0;
   border-radius: 12px;
   padding: 28px;
   box-shadow: 0 5px 20px rgba(16, 40, 61, 0.04);
@@ -71,17 +73,18 @@
   margin: 0 0 6px;
   font-family: "Playfair Display", serif;
   font-size: 22px;
+  color: #10283D;
 }
 
 .gallery-toolbar p {
   margin: 0;
-  color: #89949D;
+  color: #91877C;
   font-size: 13px;
 }
 
 .btn-add-gallery,
 .btn-save-gallery {
-  border: none;
+  border: 1px solid #10283D;
   background: #10283D;
   color: #FFFFFF;
   padding: 12px 20px;
@@ -95,12 +98,13 @@
 .btn-add-gallery:hover,
 .btn-save-gallery:hover {
   background: #B89559;
+  border-color: #B89559;
   color: #10283D;
 }
 
 .gallery-form {
-  background: #F8FAFB;
-  border: 1px solid #E0E6EB;
+  background: #F7F1E8;
+  border: 1px solid #E9DFD0;
   border-radius: 10px;
   padding: 25px;
   margin-bottom: 30px;
@@ -113,6 +117,7 @@
   margin: 0 0 5px;
   font-family: "Playfair Display", serif;
   font-size: 22px;
+  color: #10283D;
 }
 
 .gallery-form label {
@@ -128,9 +133,9 @@
   width: 100%;
   box-sizing: border-box;
   padding: 12px 14px;
-  border: 1px solid #AEB8C1;
+  border: 1px solid #D8CBB8;
   border-radius: 6px;
-  background: #FFFFFF;
+  background: #FFFCF7;
   color: #10283D;
   font-family: "DM Sans", sans-serif;
   font-size: 13px;
@@ -140,8 +145,8 @@
 
 .gallery-form input:focus,
 .gallery-form textarea:focus {
-  border-color: #10283D;
-  box-shadow: 0 0 0 3px rgba(16, 40, 61, 0.08);
+  border-color: #B89559;
+  box-shadow: 0 0 0 3px rgba(184, 149, 89, 0.12);
 }
 
 .gallery-form input[type="file"] {
@@ -164,7 +169,7 @@
   height: 150px;
   object-fit: cover;
   border-radius: 8px;
-  border: 1px solid #D8DEE4;
+  border: 1px solid #E9DFD0;
 }
 
 .gallery-form-actions {
@@ -176,8 +181,8 @@
 
 .btn-close-gallery {
   padding: 12px 20px;
-  border: 1px solid #C8D0D7;
-  background: #FFFFFF;
+  border: 1px solid #D8CBB8;
+  background: #FFFCF7;
   color: #435464;
   border-radius: 6px;
   font-size: 13px;
@@ -201,24 +206,24 @@
 }
 
 .gallery-table th {
-  background: #10283D;
-  color: #FFFFFF;
+  background: #E9EEF2;
+  color: #10283D;
   padding: 15px;
   text-align: left;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .gallery-table td {
   padding: 14px 15px;
-  border-bottom: 1px solid #E8EDF0;
-  color: #435464;
+  border-bottom: 1px solid #E9DFD0;
+  color: #756F68;
   font-size: 13px;
   vertical-align: middle;
 }
 
 .gallery-table tbody tr:hover {
-  background: #F8FAFB;
+  background: #F7F1E8;
 }
 
 .gallery-table-image {
@@ -226,7 +231,7 @@
   height: 65px;
   object-fit: cover;
   border-radius: 6px;
-  border: 1px solid #E0E6EB;
+  border: 1px solid #E9DFD0;
 }
 
 .btn-edit-gallery,

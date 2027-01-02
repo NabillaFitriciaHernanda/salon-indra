@@ -1,5 +1,5 @@
 /* =========================================
-   SALON INDR'A BEAUTY STUDIO
+   SALON INDR'A Hair STUDIO
    LUXURY CLEAN ELEGANT
    ========================================= */
 
@@ -709,9 +709,8 @@ img {
   background: #DCE2E8;
 }
 
-.services-pricelist .pricelist-intro {
-  max-width: 100%;
-  margin-bottom: 10px;
+.services-pricelist .services .pricelist-intro {
+  margin-top: 5px;
 }
 
 .services-pricelist .pricelist-intro h2 {
@@ -946,7 +945,7 @@ img {
    ========================================= */
 
 .gallery-testimonial {
-  padding: 75px 8%;
+  padding: 35px 8% 20px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 35px;
@@ -1031,20 +1030,178 @@ img {
 
 .testimonial-content {
   min-height: 155px;
-  padding: 25px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--cream);
-  border: 1px solid rgba(197, 164, 109, 0.35);
-  border-radius: 8px;
+  padding: 20px 0;
+  display: block;
+  background: transparent;
+  border: none;
+  border-radius: 0;
 }
 
 .testimonial-empty {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--muted);
   font-family: 'Poppins', sans-serif;
   font-size: 12px;
   text-align: center;
+}
+
+/* =========================================
+   TESTIMONIAL & REVIEWS POPUP
+   ========================================= */
+
+.testimonial-content {
+  display: block;
+  min-height: auto;
+  padding: 18px;
+}
+
+.testimonial-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.testimonial-card,
+.reviews-full-card {
+  padding: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(216, 180, 119, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 0 0 8px rgba(216, 180, 119, 0.10);
+}
+
+.testimonial-rating {
+  color: #B89559;
+  font-size: 15px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.testimonial-comment {
+  color: var(--navy);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 0 10px;
+}
+
+.testimonial-card h4,
+.reviews-full-card h4 {
+  color: var(--navy);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  margin: 0 0 3px;
+}
+
+.testimonial-card span,
+.reviews-full-card span {
+  color: var(--muted);
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+}
+
+.reviews-more-button {
+  display: block;
+  margin: 16px auto 0;
+  padding: 10px 20px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 25px;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.reviews-more-button:hover {
+  background: var(--gold-dark);
+}
+
+/* POPUP SEMUA ULASAN */
+
+.reviews-full-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(16, 25, 34, 0.75);
+}
+
+.reviews-full-modal {
+  width: 100%;
+  max-width: 750px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 28px;
+  background: #F7F1E8;
+  border-radius: 12px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.reviews-full-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(16, 40, 61, 0.15);
+}
+
+.reviews-full-header h2 {
+  color: var(--navy);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  margin: 0 0 5px;
+}
+
+.reviews-full-header p {
+  color: var(--muted);
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  margin: 0;
+}
+
+.reviews-full-header button {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.reviews-full-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .reviews-full-modal {
+    padding: 20px;
+  }
+
+  .reviews-full-list {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-content {
+    padding: 12px;
+  }
 }
 
 /* =========================================
@@ -1428,8 +1585,8 @@ img {
 .footer {
   width: 100%;
   padding: 35px 5% 18px;
-  background: var(--navy);
-  color: var(--white);
+  background: #10283D;
+  color: #FFFFFF;
 }
 
 .footer-main {
@@ -1460,7 +1617,7 @@ img {
 }
 
 .footer-brand span {
-  color: var(--gold);
+  color: #FFFFFF;
   font-family: 'Cormorant Garamond', serif;
   font-size: 19px;
   font-weight: 600;
@@ -1484,13 +1641,20 @@ img {
 }
 
 .footer-icon {
-  color: var(--gold);
-  font-size: 23px;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #C5A46D;
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .footer-info strong,
 .footer-social strong {
-  color: var(--gold);
+  color: #C5A46D;
   font-family: 'Cormorant Garamond', serif;
   font-size: 19px;
   font-weight: 600;
@@ -1499,7 +1663,7 @@ img {
 .footer-info p,
 .footer-info > a {
   margin: 0;
-  color: var(--white);
+  color: #FFFFFF;
   font-family: 'Poppins', sans-serif;
   font-size: 12px;
   line-height: 1.8;
@@ -1534,7 +1698,7 @@ img {
 }
 
 .footer-social a {
-  color: var(--white);
+  color:  #FFFFFF;
   font-size: 27px;
   text-decoration: none;
   transition: color 0.3s ease;
@@ -1551,7 +1715,7 @@ img {
   justify-content: space-between;
   gap: 15px;
   padding-top: 18px;
-  color: rgba(255, 255, 255, 0.75);
+  color: #FFFFFF;
   font-family: 'Poppins', sans-serif;
   font-size: 11px;
 }
@@ -1560,7 +1724,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--gold);
+  color: #B89559;
   text-decoration: none;
   font-weight: 500;
   white-space: nowrap;
@@ -1628,14 +1792,14 @@ img {
 
 /* IKON FOOTER */
 .footer-icon svg {
-  width: 23px;
-  height: 23px;
+  width: 20px;
+  height: 20px;
+  display: block;
   fill: none;
-  stroke: var(--gold);
+  stroke: #C5A46D;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-  display: block;
 }
 
 .footer-social strong {
@@ -1645,23 +1809,32 @@ img {
 }
 
 .footer-heart {
-  width: 23px;
-  height: 23px;
+  width: 18px;
+  height: 18px;
   fill: none;
-  stroke: var(--gold);
+  stroke: #C5A46D;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .footer-social a svg {
-  width: 25px;
-  height: 25px;
+  width: 24px;
+  height: 24px;
+  display: block;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
 }
 
 .footer-social a .icon-fill {
@@ -2419,4 +2592,500 @@ img {
 /* Daftar harga tetap putih */
 .price-list {
   background: #FFFFFF;
+}
+
+/* ===== FAQ WEBSITE - COMPACT LAYOUT ===== */
+.faq-section {
+  position: relative;
+  padding: 35px 8% 40px;
+  background:
+    linear-gradient(
+      rgba(16, 40, 61, 0.35),
+      rgba(16, 40, 61, 0.35)
+    ),
+    url("/faq.png") center / cover no-repeat;
+}
+
+.faq-heading {
+  text-align: center;
+  margin: 0 auto 22px;
+}
+
+.faq-heading .section-label {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.faq-heading h2 {
+  color: #FFFFFF;
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.faq-heading p {
+  font-size: 12px;
+  margin-top: 7px;
+  color: #8a8a8e;
+}
+
+.faq-list {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.faq-item {
+  background: #FFFCF7;
+  padding: 13px 17px;
+  border: 1px solid rgba(197, 164, 109, 0.4);
+  border-radius: 9px;
+  box-shadow: 0 3px 10px rgba(16, 40, 61, 0.05);
+}
+
+.faq-item h3 {
+  font-size: 12px;
+  color: var(--navy);
+  margin: 0 0 5px;
+}
+
+.faq-item p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .faq-section {
+    min-height: auto;
+    padding: 40px 6%;
+  }
+
+  .faq-list {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-heading h2 {
+    font-size: 25px;
+  }
+}
+
+
+/* =========================================
+   ARTIKEL - LUXURY ELEGANT
+   ========================================= */
+
+.artikel-section {
+  width: 100%;
+  padding: 42px 8%;
+  background: #FFFFFF;
+  color: #10283D;
+}
+
+.artikel-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 32px;
+}
+
+.artikel-heading .section-label {
+  color: #B89559;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.artikel-heading h2 {
+  margin: 9px 0;
+  color: #10283D;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.artikel-heading p {
+  color: #777777;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* DAFTAR ARTIKEL */
+.artikel-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* KARTU ARTIKEL */
+.artikel-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 23px 24px;
+  min-height: 175px;
+  background: linear-gradient(145deg, #FFFFFF, #FAF8F3);
+  border: 1px solid #E8E0D2;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+
+.artikel-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45px;
+  height: 3px;
+  background: #C5A46D;
+  transition: width 0.35s ease;
+}
+
+.artikel-card:hover {
+  transform: translateY(-5px);
+  border-color: #C5A46D;
+  box-shadow: 0 10px 25px rgba(16, 40, 61, 0.08);
+}
+
+.artikel-card:hover::before {
+  width: 100%;
+}
+
+/* TANGGAL */
+.artikel-date {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #B89559;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* JUDUL ARTIKEL */
+.artikel-card h3 {
+  margin: 0 0 9px;
+  color: #10283D;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* ISI ARTIKEL */
+.artikel-card p {
+  margin: 0;
+  color: #777777;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  line-height: 1.8;
+ display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* PESAN JIKA BELUM ADA ARTIKEL */
+.artikel-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #888888;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+}
+
+/* POSISI JIKA HANYA ADA SATU ARTIKEL */
+.artikel-card:only-child {
+  grid-column: 2;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .artikel-section {
+    padding: 45px 6%;
+  }
+
+  .artikel-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .artikel-card:only-child {
+    grid-column: 1 / -1;
+    max-width: 520px;
+    width: 100%;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 550px) {
+  .artikel-section {
+    padding: 38px 6%;
+  }
+
+  .artikel-heading {
+    margin-bottom: 25px;
+  }
+
+  .artikel-heading h2 {
+    font-size: 29px;
+  }
+
+  .artikel-list {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .artikel-card:only-child {
+    grid-column: auto;
+  }
+}
+
+/* TOMBOL LIHAT SEMUA ARTIKEL */
+.artikel-button-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.artikel-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 25px;
+  background: #10283D;
+  color: #C5A46D;
+  border: 1px solid #C5A46D;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.artikel-button:hover {
+  background: #C5A46D;
+  color: #10283D;
+}
+
+.artikel-button span {
+  font-size: 17px;
+}
+
+/* ===== POPUP ARTIKEL INDR'A ===== */
+
+.artikel-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(3px);
+}
+
+/* Kotak popup */
+.artikel-modal {
+  position: relative;
+  width: 90%;
+  max-width: 850px;
+  max-height: 85vh;
+  padding: 28px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+  animation: artikelPopupMasuk 0.25s ease;
+}
+
+/* Header popup */
+.artikel-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e8dfd0;
+}
+
+.artikel-modal-header h2 {
+  color: #10283D;
+  font-size: 27px;
+  line-height: 1.4;
+  margin: 8px 0;
+}
+
+.artikel-modal-header p {
+  color: #777;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Tombol tutup */
+.artikel-modal-close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #10283D;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.artikel-modal-close:hover {
+  background: #C5A46D;
+  color: #10283D;
+}
+
+/* Daftar semua artikel */
+.artikel-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.artikel-modal-list .artikel-card {
+  width: 100%;
+  min-height: auto;
+  margin: 0;
+  padding: 20px 22px;
+  box-sizing: border-box;
+  border: 1px solid #e8dfd0;
+  border-top: 2px solid #C5A46D;
+  border-radius: 9px;
+  background: #fff;
+  transition: 0.25s ease;
+}
+
+.artikel-modal-list .artikel-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(16, 40, 61, 0.08);
+}
+
+.artikel-modal-list .artikel-card h3 {
+  color: #10283D;
+  font-size: 20px;
+  margin: 10px 0;
+}
+
+.artikel-modal-list .artikel-card p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Popup detail artikel */
+.artikel-detail-modal {
+  width: 90%;
+  max-width: 850px;
+  padding: 35px;
+}
+
+.artikel-detail-modal .artikel-modal-header {
+  margin-bottom: 25px;
+}
+
+.artikel-detail-modal .artikel-modal-header h2 {
+  font-size: 28px;
+}
+
+.artikel-detail-content {
+  color: #444;
+  font-size: 15px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.artikel-detail-content h1,
+.artikel-detail-content h2,
+.artikel-detail-content h3 {
+  color: #10283D;
+  margin: 22px 0 12px;
+}
+
+.artikel-detail-content p {
+  margin-bottom: 15px;
+}
+
+.artikel-detail-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 20px auto;
+  border-radius: 10px;
+}
+
+.artikel-detail-content ul,
+.artikel-detail-content ol {
+  padding-left: 25px;
+  margin-bottom: 15px;
+}
+
+.artikel-detail-content blockquote {
+  border-left: 3px solid #C5A46D;
+  padding-left: 15px;
+  color: #777;
+  margin: 20px 0;
+}
+
+/* Animasi */
+@keyframes artikelPopupMasuk {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .artikel-modal {
+    width: 95%;
+    max-height: 90vh;
+    padding: 20px 16px;
+  }
+
+  .artikel-modal-header h2 {
+    font-size: 21px;
+  }
+
+  .artikel-modal-list .artikel-card {
+    padding: 16px;
+  }
+
+  .artikel-modal-list .artikel-card h3 {
+    font-size: 18px;
+  }
+
+  .artikel-detail-content {
+    font-size: 14px;
+  }
+}
+
+#galeri,
+#testimoni {
+  scroll-margin-top: 110px;
 }

@@ -54,18 +54,29 @@ const serviceCategories = [
   }
 ]
 
-
-
 function App() {
+
+ // Kembali ke Beranda setiap kali halaman di-refresh
+  useEffect(() => {
+    window.history.scrollRestoration = "manual";
+    window.history.replaceState(null, "", window.location.pathname);
+    window.scrollTo(0, 0);
+  }, []);
+
   const [activeSlide, setActiveSlide] = useState(0);
   const [selectedService, setSelectedService] = useState(null);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   const [showAllGallery, setShowAllGallery] = useState(false);
+  const [showAllReviews, setShowAllReviews] = useState(false);
   const [services, setServices] = useState([]);
+  const [artikel, setArtikel] = useState([]);
   const [promosi, setPromosi] = useState([]);
   const [ulasan, setUlasan] = useState([]);
   const [galleryPhotos, setGalleryPhotos] = useState([]);
   const [activeMenu, setActiveMenu] = useState("beranda");
+  const [faq, setFaq] = useState([]);
+  const [showAllArtikel, setShowAllArtikel] = useState(false);
+  const [selectedArtikel, setSelectedArtikel] = useState(null);
 
   useEffect(() => {
   const fetchServices = async () => {
@@ -151,6 +162,44 @@ useEffect(() => {
   fetchGaleri();
 }, []);
 
+useEffect(() => {
+  const fetchFAQ = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/faq");
+
+      if (!response.ok) {
+        throw new Error("Gagal mengambil data FAQ");
+      }
+
+      const data = await response.json();
+      setFaq(data);
+    } catch (error) {
+      console.error("Gagal mengambil FAQ:", error);
+    }
+  };
+
+  fetchFAQ();
+}, []);
+
+useEffect(() => {
+  const fetchArtikel = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/artikel");
+
+      if (!response.ok) {
+        throw new Error("Gagal mengambil data artikel");
+      }
+
+      const data = await response.json();
+      setArtikel(data.filter((item) => item.status === "Terbit"));
+    } catch (error) {
+      console.error("Gagal mengambil artikel:", error);
+    }
+  };
+
+  fetchArtikel();
+}, []);
+
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((current) => (current + 1) % slides.length);
@@ -194,13 +243,13 @@ return (
   <a href="#beranda" className="logo">
     <img
       src="/iconsalon.png"
-      alt="Logo INDR’A Beauty Studio"
+      alt="Logo INDR’A Hair Studio"
       className="logo-icon"
     />
 
     <span className="logo-text">
       <strong>INDR’A</strong>
-      <small>BEAUTY STUDIO</small>
+      <small>HAIR STUDIO</small>
     </span>
   </a>
 
@@ -209,9 +258,11 @@ return (
   <a href="#tentang" className={activeMenu === "tentang" ? "active" : ""} onClick={() => setActiveMenu("tentang")}>Tentang</a>
   <a href="#layanan" className={activeMenu === "layanan" ? "active" : ""} onClick={() => setActiveMenu("layanan")}>Layanan</a>
   <a href="#harga" className={activeMenu === "harga" ? "active" : ""} onClick={() => setActiveMenu("harga")}>Harga</a>
+  <a href="#promo" className={activeMenu === "promo" ? "active" : ""} onClick={() => setActiveMenu("promo")}>Promo</a>
   <a href="#galeri" className={activeMenu === "galeri" ? "active" : ""} onClick={() => setActiveMenu("galeri")}>Galeri</a>
   <a href="#testimoni" className={activeMenu === "testimoni" ? "active" : ""} onClick={() => setActiveMenu("testimoni")}>Testimoni</a>
-  <a href="#promo" className={activeMenu === "promo" ? "active" : ""} onClick={() => setActiveMenu("promo")}>Promo</a>
+  <a href="#faq" className={activeMenu === "faq" ? "active" : ""} onClick={() => setActiveMenu("faq")}>FAQ</a>
+  <a href="#artikel" className={activeMenu === "artikel" ? "active" : ""} onClick={() => setActiveMenu("artikel")}>Artikel</a>
 </nav>
 
   <a href="/booking" className="nav-button">
@@ -335,7 +386,7 @@ return (
 
   <div className="benefit-item">
     <span>02</span>
-    <h3>Style & Beauty</h3>
+    <h3>Style & Hair</h3>
     <p>Pilihan gaya rambut yang mendukung penampilanmu.</p>
   </div>
 
@@ -358,13 +409,13 @@ return (
   <div className="about-image">
     <img
       src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1000"
-      alt="Interior INDR’A Beauty Studio"
+      alt="Interior INDR’A Hair Studio"
     />
   </div>
 
   <div className="about-text">
     <span className="section-label">TENTANG KAMI</span>
-    <h2>INDR’A Beauty Studio</h2>
+    <h2>INDR’A Hair Studio</h2>
     <p>
       Salon profesional di Padang yang menghadirkan berbagai
       layanan perawatan rambut dengan kualitas terbaik,
@@ -378,14 +429,16 @@ return (
 
 <section className="services-pricelist">
       <section className="services" id="layanan">
-        <div className="section-title">
-          <div>
-            <span className="section-label">PILIHAN PERAWATAN</span>
-            <h2>Layanan Kami</h2>
-          </div>
-        </div>
 
-        
+<div className="pricelist-intro">
+  <span className="section-label">LAYANAN INDR’A</span>
+  <h2>Layanan<br />Kami</h2>
+  <p>
+    Temukan berbagai pilihan layanan perawatan
+    rambut di INDR’A Hair Studio.
+  </p>
+</div>
+
 <div className="service-grid">
   {serviceCategories.map((service, index) => (
     <button
@@ -414,7 +467,7 @@ return (
     <h2>Daftar Harga<br />Layanan</h2>
     <p>
       Cek berbagai pilihan layanan perawatan
-      rambut di INDR’A Beauty Studio.
+      rambut di INDR’A Hair Studio.
     </p>
     <a href="/booking" className="pricelist-button">
       Booking Sekarang ↗
@@ -542,11 +595,10 @@ return (
 
 
 {/* ===== PROMO ===== */}
-
 <section className="promo-section" id="promo">
   <div className="promo-content">
     <span className="promo-label">
-      SPECIAL OFFER · INDR’A BEAUTY STUDIO
+      SPECIAL OFFER · INDR’A HAIR STUDIO
     </span>
 
     <h2>
@@ -578,7 +630,7 @@ return (
     ) : (
       <p>
         Saat ini belum ada penawaran spesial.
-        Nantikan promo menarik dari INDR’A Beauty Studio.
+        Nantikan promo menarik dari INDR’A Hair Studio.
       </p>
     )}
 
@@ -592,16 +644,16 @@ return (
     </a>
 
     <div className="promo-footer">
-      INDR’A · BEAUTY & CARE
+      INDR’A · Hair & CARE
     </div>
   </div>
 </section>
 
 
 {/* ===== GALERI & TESTIMONI ===== */}
-<section className="gallery-testimonial" id="galeri">
+<section className="gallery-testimonial">
   {/* GALERI */}
-  <div className="gallery-panel">
+  <div className="gallery-panel" id="galeri">
     <div className="mini-section-heading">
       <div>
         <h2>Galeri INDR’A</h2>
@@ -686,30 +738,311 @@ return (
   </div>
 )}
 
-  {/* TESTIMONI */}
-  <div className="testimonial-panel" id="testimoni">
-    <div className="mini-section-heading">
-      <div>
-        <h2>Testimoni Pelanggan</h2>
-        <p>Apa kata mereka tentang layanan kami?</p>
+{/* POPUP SEMUA ULASAN */}
+{showAllReviews && (
+  <div
+    className="reviews-full-overlay"
+    onClick={() => setShowAllReviews(false)}
+  >
+    <div
+      className="reviews-full-modal"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="reviews-full-header">
+        <div>
+          <h2>Semua Ulasan Pelanggan</h2>
+          <p>Terima kasih telah mempercayai INDR’A Hair Studio.</p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setShowAllReviews(false)}
+        >
+          ×
+        </button>
+      </div>
+
+      <div className="reviews-full-list">
+        {ulasan.map((item) => (
+          <div className="reviews-full-card" key={item.id_ulasan}>
+            <div className="testimonial-rating">
+              {"★".repeat(Number(item.rating) || 0)}
+              {"☆".repeat(5 - (Number(item.rating) || 0))}
+            </div>
+
+            <p className="testimonial-comment">
+              "{item.komentar}"
+            </p>
+
+            <h4>{item.nama_pengulas}</h4>
+
+            <span>
+              {item.tanggal_ulasan
+                ? new Date(item.tanggal_ulasan).toLocaleDateString(
+                    "id-ID",
+                    {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                      timeZone: "UTC"
+                    }
+                  )
+                : "-"}
+            </span>
+          </div>
+        ))}
       </div>
     </div>
+  </div>
+)}
 
-    <div className="testimonial-content">
-      {ulasan.length === 0 ? (
-        <p className="testimonial-empty">
-          Belum ada ulasan pelanggan.
-        </p>
-      ) : (
-        <p className="testimonial-empty">
-          Ulasan pelanggan tersedia.
-        </p>
-      )}
+  {/* TESTIMONI */}
+<div className="testimonial-panel" id="testimoni">
+  <div className="mini-section-heading">
+    <div>
+      <h2>Testimoni Pelanggan</h2>
+      <p>Apa kata mereka tentang layanan kami?</p>
     </div>
   </div>
 
+  <div className="testimonial-content">
+    {ulasan.length === 0 ? (
+      <p className="testimonial-empty">
+        Belum ada ulasan pelanggan.
+      </p>
+    ) : (
+      <>
+        <div className="testimonial-list">
+          {ulasan.slice(0, 1).map((item) => (
+            <div className="testimonial-card" key={item.id_ulasan}>
+              <div className="testimonial-rating">
+                {"★".repeat(Number(item.rating) || 0)}
+                {"☆".repeat(5 - (Number(item.rating) || 0))}
+              </div>
+
+              <p className="testimonial-comment">
+                "{item.komentar}"
+              </p>
+
+              <h4>{item.nama_pengulas}</h4>
+
+              <span>
+                {item.tanggal_ulasan
+                  ? new Date(item.tanggal_ulasan).toLocaleDateString(
+                      "id-ID",
+                      {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                        timeZone: "UTC"
+                      }
+                    )
+                  : "-"}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {ulasan.length > 1 && (
+          <button
+            type="button"
+            className="reviews-more-button"
+            onClick={() => setShowAllReviews(true)}
+          >
+            Lihat Semua Ulasan ↗
+          </button>
+        )}
+      </>
+    )}
+  </div>
+</div>
 </section>
 
+{/* ===== FAQ ===== */}
+<section className="faq-section" id="faq">
+  <div className="faq-heading">
+    <span className="section-label">INFORMASI PELANGGAN</span>
+    <h2>Pertanyaan yang Sering Diajukan</h2>
+    <p>Temukan jawaban seputar layanan INDR’A Hair Studio.</p>
+  </div>
+
+  <div className="faq-list">
+    {faq.map((item) => (
+      <div className="faq-item" key={item.id_faq}>
+        <h3>{item.pertanyaan}</h3>
+        <p>{item.jawaban}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+{/* ===== ARTIKEL ===== */}
+<section className="artikel-section" id="artikel">
+  <div className="artikel-heading">
+    <span className="section-label">INFORMASI & INSPIRASI</span>
+    <h2>Artikel INDR’A Hair Studio</h2>
+    <p>
+      Temukan berbagai informasi, tips, dan inspirasi
+      untuk menjaga kecantikan serta kesehatan rambut Anda.
+    </p>
+  </div>
+
+  <div className="artikel-list">
+    {artikel.length > 0 ? (
+      artikel.slice(0, 3).map((item) => (
+       <article
+        className="artikel-card"
+        key={item.id_artikel}
+        onClick={() => setSelectedArtikel(item)}
+        style={{ cursor: "pointer" }}
+      >
+          <span className="artikel-date">
+            {new Date(item.tanggal_publikasi).toLocaleDateString(
+              "id-ID",
+              {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              }
+            )}
+          </span>
+
+          <h3>{item.judul}</h3>
+
+          <p>
+            {item.isi_artikel.length > 180
+              ? `${item.isi_artikel.slice(0, 180)}...`
+              : item.isi_artikel}
+          </p>
+        </article>
+      ))
+    ) : (
+      <p className="artikel-empty">Belum ada artikel yang diterbitkan.</p>
+    )}
+  </div>
+
+  {artikel.length > 0 && (
+  <div className="artikel-button-wrapper">
+    <button
+      className="artikel-button"
+      onClick={() => setShowAllArtikel(true)}
+    >
+      Lihat Semua Artikel <span>→</span>
+    </button>
+  </div>
+)}
+</section>
+
+
+{/* ===== POPUP SEMUA ARTIKEL ===== */}
+{showAllArtikel && (
+  <div
+    className="artikel-modal-overlay"
+    onClick={() => setShowAllArtikel(false)}
+  >
+    <div
+      className="artikel-modal"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="artikel-modal-header">
+        <div>
+          <span className="section-label">
+            INFORMASI & INSPIRASI
+          </span>
+          <h2>Semua Artikel</h2>
+          <p>Informasi dan inspirasi dari INDR’A Hair Studio.</p>
+        </div>
+
+        <button
+          type="button"
+          className="artikel-modal-close"
+          onClick={() => setShowAllArtikel(false)}
+        >
+          ×
+        </button>
+      </div>
+
+      <div className="artikel-modal-list">
+        {artikel.map((item) => (
+          <article
+            className="artikel-card"
+            key={item.id_artikel}
+            onClick={() => {
+              setShowAllArtikel(false);
+              setSelectedArtikel(item);
+            }}
+            style={{ cursor: "pointer" }}
+          >
+            <span className="artikel-date">
+              {new Date(item.tanggal_publikasi).toLocaleDateString(
+                "id-ID",
+                {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                }
+              )}
+            </span>
+
+            <h3>{item.judul}</h3>
+            <p>{item.isi_artikel}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+
+{/* ===== POPUP DETAIL ARTIKEL ===== */}
+{selectedArtikel && (
+  <div
+    className="artikel-modal-overlay"
+    onClick={() => setSelectedArtikel(null)}
+  >
+    <div
+      className="artikel-modal artikel-detail-modal"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="artikel-modal-header">
+        <div>
+          <span className="section-label">
+            INFORMASI & INSPIRASI
+          </span>
+
+          <h2>{selectedArtikel.judul}</h2>
+
+          <p>
+            {selectedArtikel.tanggal_publikasi
+              ? new Date(
+                  selectedArtikel.tanggal_publikasi
+                ).toLocaleDateString("id-ID", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })
+              : ""}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          className="artikel-modal-close"
+          onClick={() => setSelectedArtikel(null)}
+          aria-label="Tutup artikel"
+        >
+          ×
+        </button>
+      </div>
+
+      <div
+        className="artikel-detail-content"
+        dangerouslySetInnerHTML={{
+          __html: selectedArtikel.isi_artikel
+        }}
+      />
+    </div>
+  </div>
+)}
 
 {/* ===== GALLERY LIGHTBOX ===== */}
 {selectedPhoto && (
@@ -747,8 +1080,8 @@ return (
 
     {/* LOGO */}
     <div className="footer-brand">
-      <img src="/iconsalon.png" alt="Logo INDR’A Beauty Studio" />
-      <span>INDR’A BEAUTY STUDIO</span>
+      <img src="/iconsalon.png" alt="Logo INDR’A Hair Studio" />
+      <span>INDR’A HAIR STUDIO</span>
     </div>
 
     {/* ALAMAT */}
@@ -771,7 +1104,11 @@ return (
     {/* KONTAK */}
     <div className="footer-info">
       <div className="footer-heading">
-        <span className="footer-icon">☎</span>
+        <span className="footer-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92Z" />
+          </svg>
+        </span>
         <strong>Hubungi Kami</strong>
       </div>
       <a href="https://wa.me/6281222177509" target="_blank" rel="noreferrer">
@@ -802,7 +1139,7 @@ return (
       </strong>
 
       <div>
-        <a href="https://instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+        <a href="https://www.instagram.com/salon.indra/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="5" />
             <circle cx="12" cy="12" r="4" />
@@ -810,7 +1147,7 @@ return (
           </svg>
         </a>
 
-        <a href="https://tiktok.com/" target="_blank" rel="noreferrer" aria-label="TikTok">
+        <a href="https://www.tiktok.com/@indra.salon.hairstudio" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M16 3c.3 2.4 1.7 3.8 4 4v3.2a8.5 8.5 0 0 1-4-1.2v6.5a5.5 5.5 0 1 1-5.5-5.5c.5 0 1 .1 1.5.2v3.4a2.2 2.2 0 1 0 .8 1.7V3H16Z" />
           </svg>
@@ -821,7 +1158,7 @@ return (
 
   {/* FOOTER BOTTOM */}
   <div className="footer-bottom">
-    <span>© 2026 INDR’A Beauty Studio. All Rights Reserved.</span>
+    <span>© 2026 INDR’A Hair Studio. All Rights Reserved.</span>
     <a href="#beranda">Kembali ke Atas <span>↑</span></a>
   </div>
 </footer>

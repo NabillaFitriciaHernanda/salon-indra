@@ -247,3 +247,24 @@
     flex-direction: column;
   }
 }
+
+/* TOMBOL KIRIM LINK ULASAN */
+.booking-review-button {
+  padding: 9px 13px;
+  border: 1px solid #B89559;
+  border-radius: 6px;
+  background: #10283D;
+  color: #FFFFFF;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.booking-review-button:hover {
+  border-color: #D8B477;
+  background: #D8B477;
+  color: #10283D;
+}
